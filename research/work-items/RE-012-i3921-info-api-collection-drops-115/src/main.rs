@@ -49,6 +49,8 @@ pub struct Health {
     pub health: f64,
 }
 fn main() {
+    std::hint::black_box(std::ptr::drop_in_place::<Summaries> as unsafe fn(*mut Summaries));
+    std::hint::black_box(std::ptr::drop_in_place::<PerpMeta> as unsafe fn(*mut PerpMeta));
     std::hint::black_box(std::ptr::drop_in_place::<Web> as unsafe fn(*mut Web));
     std::hint::black_box(std::ptr::drop_in_place::<DeployReply> as unsafe fn(*mut DeployReply));
     std::hint::black_box(std::ptr::drop_in_place::<Health> as unsafe fn(*mut Health));
@@ -209,5 +211,121 @@ fn web_rows() {
             })
             .collect();
         drop(std::hint::black_box(Web { user: [0; 10], dex }));
+    }
+}
+#[repr(C)]
+pub struct Asset {
+    pub extra: [u64; 2],
+    pub name: String,
+    pub table: u64,
+    pub flags: [u64; 2],
+}
+pub struct Table {
+    pub description: String,
+    pub tiers: Vec<[u64; 2]>,
+}
+pub enum Tables {
+    Ring(VecDeque<(u64, Table)>),
+    Tree(BTreeMap<u64, Table>),
+}
+#[repr(C)]
+pub struct PerpMeta {
+    pub universe: Vec<Asset>,
+    pub tables: Tables,
+    pub token: u64,
+}
+pub enum Relation {
+    Normal,
+    Child,
+    Parent(std::collections::BTreeSet<[u8; 20]>),
+}
+pub struct Summary {
+    pub name: String,
+    pub vault: [u8; 20],
+    pub leader: [u8; 20],
+    pub tvl: f64,
+    pub closed: bool,
+    pub relation: Relation,
+    pub created: u64,
+}
+pub struct Summaries(pub Vec<Summary>);
+#[test]
+fn metadata_layout() {
+    use std::mem::{offset_of, size_of};
+    assert_eq!(size_of::<Asset>(), 64);
+    assert_eq!(offset_of!(Asset, name), 16);
+    assert_eq!(offset_of!(Asset, table), 40);
+    assert_eq!(offset_of!(PerpMeta, tables), 24);
+    assert_eq!(offset_of!(PerpMeta, token), 56);
+    assert_eq!(size_of::<(u64, Table)>(), 56);
+    assert_eq!(offset_of!(Table, tiers), 24);
+}
+#[test]
+fn metadata_rows() {
+    for n in [0, 1, 16] {
+        let pairs = || {
+            (0..n).map(|i| {
+                (
+                    i,
+                    Table {
+                        description: i.to_string(),
+                        tiers: vec![[1, 2]],
+                    },
+                )
+            })
+        };
+        for tables in [
+            Tables::Ring(pairs().collect()),
+            Tables::Tree(pairs().collect()),
+        ] {
+            let universe = (0..n)
+                .map(|table| Asset {
+                    extra: [0; 2],
+                    name: "X".into(),
+                    table,
+                    flags: [0; 2],
+                })
+                .collect();
+            drop(std::hint::black_box(PerpMeta {
+                universe,
+                tables,
+                token: 0,
+            }));
+        }
+    }
+}
+#[test]
+fn summary_layout() {
+    use std::mem::{offset_of, size_of};
+    assert_eq!(size_of::<Summary>(), 120);
+    assert_eq!(offset_of!(Summary, relation), 0);
+    assert_eq!(offset_of!(Summary, name), 32);
+    assert_eq!(offset_of!(Summary, tvl), 56);
+    assert_eq!(offset_of!(Summary, created), 64);
+    assert_eq!(offset_of!(Summary, vault), 72);
+    assert_eq!(offset_of!(Summary, leader), 92);
+    assert_eq!(offset_of!(Summary, closed), 112);
+}
+#[test]
+fn summary_relationships() {
+    for n in [0, 1, 24] {
+        let addresses = (0..n).map(|i| [i; 20]).collect();
+        let rows = [
+            Relation::Normal,
+            Relation::Child,
+            Relation::Parent(addresses),
+        ]
+        .into_iter()
+        .map(|relation| Summary {
+            name: "v".into(),
+            vault: [1; 20],
+            leader: [2; 20],
+            tvl: 0.,
+            closed: false,
+            relation,
+            created: 0,
+        })
+        .collect();
+        drop(std::hint::black_box(Summaries(rows)));
     }
 }

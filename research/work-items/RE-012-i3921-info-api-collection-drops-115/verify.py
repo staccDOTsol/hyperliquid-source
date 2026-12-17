@@ -23,6 +23,10 @@ TREE = 0x2F0E190
 NEXT = 0x2F0AC40
 VAULTS = 0x2EE7B40
 DEX = 0x2EE8150
+TABLE_TREE = 0x2F0D370
+TABLE_RING = 0x2EE1BB0
+CHILDREN = 0x2F0C9D0
+SUMMARY = 0x2EE8420
 RESUME = 0x63F0A50
 PANIC = 0x64DF4C0
 # (Response slot, direct cleanup, compared function, relocation destinations)
@@ -31,9 +35,35 @@ DROPS = {
     "DeployState": (23, 0x2F02E80, 0x2EE8750, [FREE] * 7),
     "Web": (2, 0x2F02990, 0x2F02990, [DEX, FREE, DEX, FREE, RESUME, PANIC]),
     "Dex": (2, 0x2F02990, DEX, [NEXT, FREE, NEXT, FREE, FREE, VAULTS, RESUME]),
+    "PerpMeta": (3, 0x2F02B70, 0x2F02B70,
+                 [FREE, FREE, TABLE_TREE, TABLE_RING, FREE, FREE, RESUME]),
+    "Summaries": (15, 0x2F03CA0, 0x2F03CA0,
+                  [FREE, CHILDREN, FREE, SUMMARY, FREE, RESUME, PANIC]),
+    "Summary": (15, 0x2F03CA0, SUMMARY, [FREE, CHILDREN]),
 }
 # FDE start, instruction offset, direct callee
 EDGES = [
+    (0x2EFDA40, 0x51, 0x2F18910),
+    (0x2F18910, 0x4E, 0x2EC9BD0),
+    (0x2EC9BD0, 0xDC, 0x2F186B0),
+    (0x2EC9BD0, 0x126, 0x2F186B0),
+    (0x2F18910, 0x82, 0x2EC6470),
+    (0x2EC6470, 0x164, 0x2EB8DD0),
+    (0x2EB8DD0, 0x56B, 0x2F13B90),
+    (0x2EB8DD0, 0x83F, 0x2F13B90),
+    (0x2F13B90, 0x74, 0x2EC53C0),
+    (0x2EC53C0, 0xDC, 0x2F13A70),
+    (0x2EF7330, 0x51, 0x2EB9880),
+    (0x2EB9880, 0x41, 0x2ED7B10),
+    (0x2EB9880, 0x86, 0x2ED7B10),
+    (0x2ED7B10, 0x11A, 0x2ED9040),
+    (0x2ED9040, 0x14, 0x2EC0590),
+    (0x2EC0590, 0xBA, 0x2ED8C30),
+    (0x2ED8C30, 0x150, 0x2EC9560),
+    (0x2EC9560, 0xBA, 0x2ED8660),
+    (0x2ED8660, 0x41, 0x2EC1B70),
+    (0x2EC1B70, 0x21D, 0x2EDE1B0),
+    (0x2EC1B70, 0x384, 0x2EDE1B0),
     (0x2EF58E0, 0x51, 0x2F134B0),
     (0x2F134B0, 0x74, 0x2EC0FF0),
     (0x2EC0FF0, 0xDC, 0x2F13010),
@@ -81,6 +111,9 @@ def build(control=False):
             src = src.replace("existing: Vec<[u64; 2]>", "existing: Vec<[u64; 4]>")
             src = src.replace("user: [u64; 10]", "user: [u64; 11]")
             src = src.replace("address: [u8; 20]", "address: [u8; 28]")
+            src = src.replace("extra: [u64; 2]", "extra: [u64; 3]")
+            src = src.replace("vault: [u8; 20]", "vault: [u8; 28]")
+            src = src.replace("    Normal,", "    Normal, Other,")
         (path / "src").mkdir()
         (path / "src/main.rs").write_text(src)
         subprocess.run(BUILD, cwd=path, check=True)
@@ -118,6 +151,10 @@ def compare(name, obj, raw, bindings):
         mask.update(field)
         if target == FREE:
             op = b"\xff\x25" if i == len(expected) - 1 or (name == "Web" and i == 1) else b"\xff\x15"
+            if name == "PerpMeta":
+                op = {0: b"\x4c\x8b\x2d", 1: b"\xff\x15", 4: b"\xff\x25", 5: b"\xff\x15"}[i]
+            if name == "Summaries":
+                op = {0: b"\x4c\x8b\x25", 2: b"\xff\x25", 4: b"\xff\x15"}[i]
             if name == "Dex":
                 op = {1: b"\x4c\x8b\x25", 3: b"\x4c\x8b\x2d", 4: b"\xff\x25"}[i]
             require(row["kind"] == 9 and symbol == "sdallocx" and body[off-len(op):off] == op,
@@ -125,8 +162,13 @@ def compare(name, obj, raw, bindings):
         elif target == PANIC:
             require(row["kind"] == 9 and symbol.endswith("16panic_in_cleanup")
                     and body[off-2:off] == b"\xff\x15", "cleanup abort")
-        elif target in (DEX, NEXT, VAULTS, RESUME):
+        elif target in (DEX, NEXT, VAULTS, RESUME, TABLE_RING, SUMMARY):
             require(row["kind"] == 4 and body[off-1] == 0xE8, "direct call")
+            if target == SUMMARY:
+                require("drop_in_place$LT$probe..Summary$GT$" in symbol, "summary drop")
+            if target == TABLE_RING:
+                require("vec_deque..VecDeque" in symbol and "Drop$GT$4drop17h" in symbol,
+                        "margin table deque")
             if target == DEX:
                 require("drop_in_place$LT$probe..Dex$GT$" in symbol, "dex drop")
             if target == NEXT:
@@ -137,8 +179,9 @@ def compare(name, obj, raw, bindings):
             if target == RESUME:
                 require(symbol == "_Unwind_Resume", "resume")
         else:
-            require(target == TREE and row["kind"] == 4 and "btree..map..BTreeMap" in symbol
-                    and "Drop$GT$4drop17h" in symbol and body[off-1] == 0xE9, "tree drop")
+            branch = 0xE8 if name == "Summaries" else 0xE9
+            require(target in (TREE, TABLE_TREE, CHILDREN) and row["kind"] == 4 and "btree..map..BTreeMap" in symbol
+                    and "Drop$GT$4drop17h" in symbol and body[off-1] == branch, "tree drop")
         require(resolve(raw, off, start) == target, "redirected call")
         require(bindings.setdefault(symbol, target) == target
                 and len(set(bindings.values())) == len(bindings), "non-bijective binding")
@@ -155,6 +198,8 @@ def nested_cleanup(elf, fdes):
     section = elf.get_section_by_name(".gcc_except_table")
     # Call offset, landing pad offset and action index.
     expected = {
+        0x2F02B70: [(0x8A, 0xB7, 0)],
+        0x2F03CA0: [(0x56, 0x91, 0), (0xAC, 0xD5, 1)],
         DEX: [(0x69, 0x144, 0), (0xBA, 0x146, 0)],
         0x2F02990: [(0x2D, 0x6C, 0), (0x7D, 0xA7, 1)],
         0x2F02E80: [(0x30, 0x72, 0), (0x90, 0xBD, 1)],
@@ -216,6 +261,20 @@ def verify(objects, report=False):
              if r["r_offset"] == resolve(plt, 2, RESUME)] == [(7, "_Unwind_Resume")],
             "PLT binding")
     require(all(a in fdes for a in [NEXT, VAULTS, DEX]), "helper FDE")
+    require(all(a in fdes for a in (CHILDREN, TABLE_TREE, TABLE_RING)), "collection helpers")
+    # Verify the serialized enum names through their actual string descriptors.
+    labels = []
+    variant_tags = [(0x85, 0x6460F28, b"normal"), (0x4B, 0x6460F50, b"child"),
+                    (0x10F, 0x6460F78, b"parent")]
+    for off, desc, label in variant_tags:
+        pc = 0x2ED8C30 + off
+        lea = read(elf, ".text", pc, 7)
+        require(lea[:3] == b"\x48\x8d\x0d" and resolve(lea, 3, pc) == desc, "descriptor")
+        for slot, expected in ((desc, b"VaultRelationship"), (desc+16, label)):
+            dest, = [a for p, r, a in struct.iter_unpack("<QQq", dyn) if p == slot and r == 8]
+            n, = struct.unpack("<Q", read(elf, ".data.rel.ro", slot+8, 8))
+            require(n == len(expected) and read(elf, ".rodata", dest, n) == expected, "enum label")
+            labels.append(dict(slot=slot, literal=dest, value=expected.decode()))
     arms = helpers["dispatch"](elf, fdes)
     if report:
         coverage(arms)
@@ -223,11 +282,13 @@ def verify(objects, report=False):
     for base, offset, target in EDGES:
         code = read(elf, ".text", base, fdes[base]["end"] - base)
         ins = {a: (op, arg) for a, _, op, arg in md.disasm_lite(code, base)}
-        require(ins[base+offset] == ("call", hex(target)) and target in fdes, "response edge")
+        op, arg = ins[base+offset]
+        require(op in ("call", "jmp") and arg == hex(target) and target in fdes, "response edge")
     records, bindings, bodies = [], {}, b""
     for name, (index, direct, start, _) in DROPS.items():
         arm = arms[index]
-        require(arm["drop"] == direct and arm["wrapper"] == {39: 0x2EF5180, 23: 0x2EF89B0, 2: 0x2EF58E0}[index], "arm")
+        wrappers = {39: 0x2EF5180, 23: 0x2EF89B0, 2: 0x2EF58E0, 3: 0x2EFDA40, 15: 0x2EF7330}
+        require(arm["drop"] == direct and arm["wrapper"] == wrappers[index], "arm")
         obj = objects[name]
         raw = read(elf, ".text", start, fdes[start]["end"] - start)
         row = compare(name, obj, raw, bindings)
@@ -248,7 +309,8 @@ def verify(objects, report=False):
               "raw differences,", len(row["relocations"]), "relocations, 0 other differences",
               "instruction and all operand corruptions rejected")
     require(bindings[objects["Dex"]["symbol"]] == DEX, "row definition")
-    return dict(work_item=HERE.name, component="info-api", target=NODE, sha256=SHA,
+    require(bindings[objects["Summary"]["symbol"]] == SUMMARY, "summary definition")
+    return dict(relationship_labels=labels, work_item=HERE.name, component="info-api", target=NODE, sha256=SHA,
                 build=BUILD, objects=objects, bindings=bindings, edges=list(map(list, EDGES)),
                 cleanup=nested_cleanup(elf, fdes), records=records), bodies
 
@@ -268,6 +330,11 @@ def main():
             a = bytes.fromhex(saved["objects"][name]["body"])
             b = bytes.fromhex(variant[name]["body"])
             diffs = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+            if name in ("PerpMeta", "Summaries", "Summary"):
+                size, first = {"PerpMeta": (219, 28), "Summaries": (222, 29), "Summary": (45, 27)}[name]
+                require(len(b) == size and diffs[0] == first, "layout or variant control")
+                print(name, "two builds agree, variant length", size, "first change", first)
+                continue
             if name == "Dex":
                 require(len(b) == 341 and diffs[0] == 243, "vault stride control")
                 print(name, "two builds agree, wider address changes extent to", len(b))

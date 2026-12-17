@@ -11892,6 +11892,87 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2f02b70",
+      "label": "PerpMeta response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49294192,
+      "end": 49294407,
+      "target_body_sha256": "1eb11b1955453d565ae9545ae677f34139f163e3b919ecf819b71ad2682e16df",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 752,
+        "length": 215,
+        "body_sha256": "e648591f1c6715e9c5c3e02526eac76b3e3d1426db657526db9ae9c09ff17da3"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          4,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2f03ca0",
+      "label": "Summaries response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49298592,
+      "end": 49298811,
+      "target_body_sha256": "50a61b888f687ddd6628cbca1df45560ffedfeac77d9dcd6090bb6be4c3f63a3",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 967,
+        "length": 219,
+        "body_sha256": "a40eef1d86088150d91538e11e6f4e112227333b59bec5bdf9ddba20618ab0bd"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          5,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2ee8420",
+      "label": "Summary response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49185824,
+      "end": 49185869,
+      "target_body_sha256": "d4b4ff7dd882533e85d653e8304aa83541aff60e58f5567fc34255ee84b6babb",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 1186,
+        "length": 45,
+        "body_sha256": "0a36fcf945858464fe90fffa956cda3ddac702a7852e635bf9ad4da3c05c8106"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          6,
+          "relocations"
+        ]
+      }
     }
   ]
 }

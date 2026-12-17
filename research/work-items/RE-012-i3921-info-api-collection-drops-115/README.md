@@ -99,10 +99,63 @@ _Unwind_Resume PLT jump and dynamic import and the cleanup panic GOT
 slot against 0x1680cab and its 36-byte diagnostic. This establishes
 specific cleanup edges. The complete unwind tables remain unverified.
 
-Across all 34 paired direct drops, 28 FDEs (4,516 bytes) now have
-registry entries including older dependency comparisons. The other
-six (2,457 bytes) start at 0x2f02540, 0x2f025a0, 0x2f02b70,
-0x2f03390, 0x2f03ca0 and 0x2f03f70. The optional --coverage report repeats this count on the current checkout.
+## Perpetual metadata
+
+Slot 3 calls 0x2efda40 at 0x2f010a6, then 0x2f02b70 at
+0x2f010ae or 0x2f0174b. The wrapper reaches 0x2f18910. The
+universe entry takes the base pointer and walks 64-byte rows.
+0x2f186b0 takes name at +16 and marginTableId at +40. This agrees
+with the first loop in the destructor, which skips zero-capacity
+names and frees the backing store using capacity times 64.
+
+The marginTables entry at +24 reaches 0x2eb8dd0 and 0x2f13b90.
+The latter takes description at +0 and marginTiers at +24. The
+tier writer 0x2f13a70 labels lowerBound and maxLeverage. The
+destructor tail-jumps to 0x2f0d370 with +32 for a tree. Otherwise
+it passes +24 to 0x2ee1bb0. The latter walks two spans of 56-byte
+pairs and frees both the string and a vector of 16-byte tiers.
+The call selects pad +0xb7, which conditionally frees the deque
+allocation before resuming the unwind. A wider asset prefix
+produces a 219-byte destructor. Asset flags, keys and numeric
+fields represent storage only.
+
+## Vault summaries
+
+Slot 15 calls 0x2ef7330 at 0x2f01063. Both 0x2f0106b and
+0x2f0175b reach 0x2f03ca0. 0x2eb9880 calls 0x2ed7b10, which
+passes name at +32, vaultAddress at +72, leader at +92, tvl at
++56, isClosed at +112, relationship at +0 and createTimeMillis
+at +64. The outer destructor advances by 120 and frees the name
+before inspecting the relationship tag.
+
+0x2ed8c30 distinguishes zero, one and a payload case. The verifier
+resolves all three RIP-relative descriptors through ELF RELATIVE
+entries and checks the length and bytes of VaultRelationship and
+its normal, child and parent labels. Only parent passes +8 to the
+data writer, leading to childAddresses in 0x2ed8660. Its writer
+0x2ec1b70 reads the tree count at +0xe6 and passes length 20
+to 0x2ede1b0. These observations support the ordered set of
+20-byte addresses. Giving child a 20-byte payload in the Rust
+trial moved name and mismatched the outer loop at five offsets.
+
+The parent drop calls 0x2f0c9d0. Its landing pad at +0x91 drops
+the remaining rows via 0x2ee8420, which tail-jumps to that same
+tree helper for tags at least two. The cleanup call selects
++0xd5 on another unwind. A wider vault address and an additional
+tag give a 222-byte outer function and change the inner tag test
+at +27. No inference about invalid tags at runtime.
+
+| New FDE | Bytes | Raw differences | Relocation fields | Other differences |
+| --- | ---: | ---: | ---: | ---: |
+| 0x2f02b70..0x2f02c47 | 215 | 26 | 7 | 0 |
+| 0x2f03ca0..0x2f03d7b | 219 | 26 | 7 | 0 |
+| 0x2ee8420..0x2ee844d | 45 | 7 | 2 | 0 |
+
+Together with the sibling subaccount-drops packet, 32 of 34
+paired direct drops have registered extents (5,250 of 6,973 bytes).
+The two open direct pairs are 0x2f03390 and 0x2f03f70. The latter
+is the rejected spot-state twin in the sibling verifier. The
+optional --coverage report repeats this count on the current checkout.
 This snapshot counts only
 matching start and end pairs from the root registry and listed
 shards. The inner rows above are outside that direct-call count.
@@ -131,4 +184,4 @@ python3 "$d/verify.py" --rebuild --coverage
 See offline.log for versions and output. Tests use the host allocator.
 No captured execution. No new credit for serializer, allocator, tree
 internals or exception data. Whole-component coverage remains unknown
-and identity stays false. Next examine the two subaccount response loops at 0x2f02540 and 0x2f025a0.
+and identity stays false. Next examine the slot 1 aggregate at 0x2f03390.
