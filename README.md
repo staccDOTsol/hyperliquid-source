@@ -65,7 +65,7 @@ masking linked addresses. Another 20.2 MB is not yet assigned to a module or a m
 | --- | ---: | ---: | ---: |
 | [Global configuration](docs/COMPONENTS.md#constants) | **100%** | 47 of 47 | 36 KB |
 | [Serialization fork](docs/COMPONENTS.md#serialization) | **89%** | 175 of 182 | 70 KB |
-| [Staking and validator lifecycle](docs/COMPONENTS.md#staking) | **75%** | 557 of 619 | 859 KB |
+| [Staking and validator lifecycle](docs/COMPONENTS.md#staking) | **75%** | 558 of 619 | 859 KB |
 | [Assets and fixed-point quantities](docs/COMPONENTS.md#assets) | **73%** | 471 of 573 | 592 KB |
 | [Action wire and signing](docs/COMPONENTS.md#action-wire) | **68%** | 3,120 of 3,782 | 3,438 KB |
 | [Fees and volume](docs/COMPONENTS.md#fees) | **67%** | 243 of 283 | 258 KB |
@@ -85,7 +85,7 @@ masking linked addresses. Another 20.2 MB is not yet assigned to a module or a m
 | [Order books and matching](docs/COMPONENTS.md#orderbook) | **30%** | 617 of 838 | 934 KB |
 | [Remaining L1 state helpers](docs/COMPONENTS.md#l1-shared) | **28%** | 148 of 230 | 290 KB |
 | [Exchange orchestration](docs/COMPONENTS.md#exchange) | **22%** | 433 of 795 | 1,754 KB |
-| [Node runtime and gossip](docs/COMPONENTS.md#node-runtime) | **13%** | 481 of 805 | 1,131 KB |
+| [Node runtime and gossip](docs/COMPONENTS.md#node-runtime) | **13%** | 481 of 804 | 1,130 KB |
 
 These percentages measure matching code, not tested behavior. Totals can change as functions are assigned.
 See the [detailed progress tables](docs/PROGRESS.md) for gates, libraries and byte counts.
