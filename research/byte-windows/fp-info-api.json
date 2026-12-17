@@ -11676,6 +11676,60 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2f02990",
+      "label": "Web response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49293712,
+      "end": 49293885,
+      "target_body_sha256": "8457a7a5e7bcace5996b1810a25d6e76c481a69e7ee1ed829ea049d0e6612949",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 234,
+        "length": 173,
+        "body_sha256": "4cf79e81eb276b1b12f484351cfbd2c44d0d53e8539b7627da8fef35b2ac536e"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          2,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2ee8150",
+      "label": "Dex response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49185104,
+      "end": 49185449,
+      "target_body_sha256": "b6a9b4f090b4589320bd184708f2d36c7fa7e061ad71f629779f8a3df51e735e",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 407,
+        "length": 345,
+        "body_sha256": "b4b779431b23fa3481e793cc7ceb22068b0608e100910adde335b6ee88e57e06"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          3,
+          "relocations"
+        ]
+      }
     }
   ]
 }

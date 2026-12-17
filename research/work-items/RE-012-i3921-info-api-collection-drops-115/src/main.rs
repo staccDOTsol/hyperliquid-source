@@ -49,6 +49,7 @@ pub struct Health {
     pub health: f64,
 }
 fn main() {
+    std::hint::black_box(std::ptr::drop_in_place::<Web> as unsafe fn(*mut Web));
     std::hint::black_box(std::ptr::drop_in_place::<DeployReply> as unsafe fn(*mut DeployReply));
     std::hint::black_box(std::ptr::drop_in_place::<Health> as unsafe fn(*mut Health));
 }
@@ -160,5 +161,53 @@ fn deployment_rows() {
             auction: [0; 7],
             states,
         }));
+    }
+}
+pub struct Vault {
+    pub name: String,
+    pub address: [u8; 20],
+}
+pub struct Dex {
+    pub total: f64,
+    pub capped: std::collections::BTreeSet<String>,
+    pub vaults: Vec<Vault>,
+}
+#[repr(C)]
+pub struct Web {
+    pub user: [u64; 10],
+    pub dex: Vec<Dex>,
+}
+
+#[test]
+fn web_layout() {
+    use std::mem::{offset_of, size_of};
+    assert_eq!(offset_of!(Web, dex), 80);
+    assert_eq!(size_of::<Dex>(), 56);
+    assert_eq!(offset_of!(Dex, vaults), 0);
+    assert_eq!(offset_of!(Dex, total), 24);
+    assert_eq!(offset_of!(Dex, capped), 32);
+    assert_eq!(size_of::<Vault>(), 48);
+    assert_eq!(offset_of!(Vault, address), 24);
+}
+#[test]
+fn web_rows() {
+    for n in [0, 1, 25] {
+        let dex = (0..n)
+            .map(|id| Dex {
+                total: 0.,
+                capped: (0..id).map(|k| k.to_string()).collect(),
+                vaults: vec![
+                    Vault {
+                        name: String::new(),
+                        address: [0; 20],
+                    },
+                    Vault {
+                        name: "v".into(),
+                        address: [1; 20],
+                    },
+                ],
+            })
+            .collect();
+        drop(std::hint::black_box(Web { user: [0; 10], dex }));
     }
 }
