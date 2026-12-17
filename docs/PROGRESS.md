@@ -29,7 +29,7 @@ Full-scope acceptance reviewed on **2026-12-17**.
 | [DEX registry](COMPONENTS.md#dex-registry) | 3/4 | 75% | 486,877 | 481 |
 | [Remaining L1 state helpers](COMPONENTS.md#l1-shared) | 3/4 | 75% | 79,763 | 148 |
 | [Info API](COMPONENTS.md#info-api) | 3/4 | 75% | 172,526 | 417 |
-| [EVM JSON-RPC](COMPONENTS.md#evm-rpc) | 3/4 | 75% | 75,536 | 81 |
+| [EVM JSON-RPC](COMPONENTS.md#evm-rpc) | 3/4 | 75% | 79,728 | 84 |
 | [Global configuration](COMPONENTS.md#constants) | 4/4 | 100% | 36,372 | 47 |
 
 Accepted full-scope gates: **70/92**.
@@ -48,13 +48,13 @@ These inventory counts describe available work, not completed components.
 | Components fully built | 23/23 | 100.00% |
 | Components with full behavioral validation | 23/23 | 100.00% |
 | Components with full code/data identity | 1/23 | 4.35% |
-| Target .text bytes compared | 55,269,585/83,719,936 | 66.01723% |
-| Target .text bytes raw-equal | 53,238,706/83,719,936 | 63.59143% |
-| Target .text bytes relocation-qualified | 55,061,141/83,719,936 | 65.76826% |
-| Whole-ELF bytes compared | 55,269,585/105,896,032 | 52.19231% |
-| Whole-ELF bytes raw-equal | 53,238,706/105,896,032 | 50.27451% |
-| First-party .text bytes compared | 13,034,916/83,719,936 | 15.56967% |
-| Indexed unwind starts with a comparison window at the same address | 111,937/135,313 | 82.72450% |
+| Target .text bytes compared | 55,273,777/83,719,936 | 66.02224% |
+| Target .text bytes raw-equal | 53,242,378/83,719,936 | 63.59582% |
+| Target .text bytes relocation-qualified | 55,065,333/83,719,936 | 65.77326% |
+| Whole-ELF bytes compared | 55,273,777/105,896,032 | 52.19627% |
+| Whole-ELF bytes raw-equal | 53,242,378/105,896,032 | 50.27797% |
+| First-party .text bytes compared | 13,039,108/83,719,936 | 15.57468% |
+| Indexed unwind starts with a comparison window at the same address | 111,940/135,313 | 82.72672% |
 | Component work areas with registered Rust paths | 23/23 | 100.00% |
 | Active `src/` Rust areas registered in `components.json` | 365/365 | 100.00% |
 | Research work items with top-level `MANIFEST.sha256`/`manifest.sha256` | 8,776/8,891 | 98.71% |
@@ -109,9 +109,9 @@ Both complete source and target extents are authenticated. These candidates have
 
 ## Full target coverage
 
-Compared .text: 55,269,585/83,719,936 bytes (66.01723%). Raw-equal positions: 53,238,706/83,719,936 (63.59143%). Whole ELF reproduced: no.
+Compared .text: 55,273,777/83,719,936 bytes (66.02224%). Raw-equal positions: 53,242,378/83,719,936 (63.59582%). Whole ELF reproduced: no.
 
-Of 135,313 node #115 unwind-index entries, 111,937 start at the address of a compared window. This counts starting addresses regardless of the window's end. The [byte coverage record](../research/catalogue/byte-coverage.json) lists the 13 compared windows that start elsewhere; their 62,925 bytes are included in the .text comparison above. See the [node #115 unwind-gap provider comparison](../research/work-items/RE-001-fde-gap-classes/README.md#source-providers-for-the-gap-islands).
+Of 135,313 node #115 unwind-index entries, 111,940 start at the address of a compared window. This counts starting addresses regardless of the window's end. The [byte coverage record](../research/catalogue/byte-coverage.json) lists the 13 compared windows that start elsewhere; their 62,925 bytes are included in the .text comparison above. See the [node #115 unwind-gap provider comparison](../research/work-items/RE-001-fde-gap-classes/README.md#source-providers-for-the-gap-islands).
 
 | Whole ELF bytes | .text bytes | Other executable bytes | Allocated data/metadata bytes | Zero-fill bytes |
 | ---: | ---: | ---: | ---: | ---: |
@@ -98768,6 +98768,9 @@ Of 135,313 node #115 unwind-index entries, 111,937 start at the address of a com
 | [evm-rpc evm_store.rs:465 complete archive range poll (0x2a0acc0)](../research/work-items/RE-011-i3922-store-range/records.json) | `0x2a0acc0..0x2a0b327` | first-party clean-room rebuild | 1,466/1,639 (89.44%) |
 | [evm-rpc expensive_call_limiter.rs:56 permit acquisition poll (0x2a04070)](../research/work-items/RE-011-i3922-permit-wait/records.json) | `0x2a04070..0x2a0465c` | first-party clean-room rebuild | 1,348/1,516 (88.92%) |
 | [evm-rpc request context with IpAddr extension (0x2a06530)](../research/work-items/RE-011-i3922-request-ip/records.json) | `0x2a06530..0x2a06707` | first-party clean-room rebuild | 443/471 (94.06%) |
+| [evm-rpc blockNumber and latestBlockNumber read callback (0x2a3eb60)](../research/work-items/RE-011-i3922-read-callbacks/records.json) | `0x2a3eb60..0x2a3f072` | first-party clean-room rebuild | 1,130/1,298 (87.06%) |
+| [evm-rpc bigBlockGasPrice read callback (0x2a4bed0)](../research/work-items/RE-011-i3922-read-callbacks/records.json) | `0x2a4bed0..0x2a4c477` | first-party clean-room rebuild | 1,271/1,447 (87.84%) |
+| [evm-rpc gasPrice read callback (0x2a53630)](../research/work-items/RE-011-i3922-read-callbacks/records.json) | `0x2a53630..0x2a53bd7` | first-party clean-room rebuild | 1,271/1,447 (87.84%) |
 | [l1/evm EvmTxType RMP visit_str (0x22dc290)](../research/work-items/RE-008-alt-selector-tables/records.json) | `0x22dc290..0x22dc345` | first-party clean-room rebuild | 181/181 (100.00%) |
 | [l1/evm EvmTxType RMP visit_str (0x44458a0)](../research/work-items/RE-008-alt-selector-tables/records.json) | `0x44458a0..0x4445955` | first-party clean-room rebuild | 181/181 (100.00%) |
 | [l1/evm EvmTxType RMP visit_str (0x5ae3fc0)](../research/work-items/RE-008-alt-selector-tables/records.json) | `0x5ae3fc0..0x5ae4075` | first-party clean-room rebuild | 181/181 (100.00%) |

@@ -80,12 +80,12 @@ masking linked addresses. Another 20.2 MB is not yet assigned to a module or a m
 | [Storage and snapshots](docs/COMPONENTS.md#storage) | **49%** | 126 of 175 | 126 KB |
 | [Clearinghouses and risk](docs/COMPONENTS.md#risk) | **48%** | 652 of 793 | 453 KB |
 | [Consensus](docs/COMPONENTS.md#consensus) | **46%** | 718 of 847 | 631 KB |
-| [EVM JSON-RPC](docs/COMPONENTS.md#evm-rpc) | **42%** | 81 of 102 | 178 KB |
-| [Info API](docs/COMPONENTS.md#info-api) | **36%** | 417 of 566 | 483 KB |
+| [EVM JSON-RPC](docs/COMPONENTS.md#evm-rpc) | **44%** | 84 of 105 | 182 KB |
+| [Info API](docs/COMPONENTS.md#info-api) | **36%** | 417 of 563 | 479 KB |
 | [Order books and matching](docs/COMPONENTS.md#orderbook) | **30%** | 617 of 838 | 934 KB |
 | [Remaining L1 state helpers](docs/COMPONENTS.md#l1-shared) | **28%** | 148 of 230 | 290 KB |
 | [Exchange orchestration](docs/COMPONENTS.md#exchange) | **22%** | 433 of 795 | 1,754 KB |
-| [Node runtime and gossip](docs/COMPONENTS.md#node-runtime) | **13%** | 481 of 805 | 1,131 KB |
+| [Node runtime and gossip](docs/COMPONENTS.md#node-runtime) | **13%** | 481 of 804 | 1,129 KB |
 
 These percentages measure matching code, not tested behavior. Totals can change as functions are assigned.
 See the [detailed progress tables](docs/PROGRESS.md) for gates, libraries and byte counts.
