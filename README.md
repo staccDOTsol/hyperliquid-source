@@ -77,10 +77,10 @@ masking linked addresses. Another 20.2 MB is not yet assigned to a module or a m
 | [DEX registry](docs/COMPONENTS.md#dex-registry) | **63%** | 481 of 610 | 776 KB |
 | [Block execution and state](docs/COMPONENTS.md#abci) | **57%** | 1,787 of 2,263 | 1,133 KB |
 | [Network transport](docs/COMPONENTS.md#transport) | **56%** | 179 of 213 | 138 KB |
-| [Storage and snapshots](docs/COMPONENTS.md#storage) | **48%** | 126 of 176 | 128 KB |
+| [Storage and snapshots](docs/COMPONENTS.md#storage) | **49%** | 126 of 175 | 126 KB |
 | [Clearinghouses and risk](docs/COMPONENTS.md#risk) | **48%** | 652 of 793 | 453 KB |
 | [Consensus](docs/COMPONENTS.md#consensus) | **46%** | 718 of 847 | 631 KB |
-| [EVM JSON-RPC](docs/COMPONENTS.md#evm-rpc) | **40%** | 78 of 101 | 178 KB |
+| [EVM JSON-RPC](docs/COMPONENTS.md#evm-rpc) | **41%** | 79 of 101 | 178 KB |
 | [Info API](docs/COMPONENTS.md#info-api) | **36%** | 417 of 566 | 483 KB |
 | [Order books and matching](docs/COMPONENTS.md#orderbook) | **30%** | 617 of 838 | 934 KB |
 | [Remaining L1 state helpers](docs/COMPONENTS.md#l1-shared) | **28%** | 148 of 230 | 290 KB |
