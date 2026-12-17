@@ -31,6 +31,39 @@ outside PLT32 at +17 and GOTPCREL at +35. The wider balance variant
 changes the 56-byte stride to 88 at +30. A 72-byte trial instead
 produced a 44-byte body with a shift and LEA.
 
+## Spot deployment rows
+
+Slot 23 calls 0x2ef89b0 at 0x2f0144c. Its normal and unwind paths
+call 0x2f02e80 at 0x2f01454 and 0x2f015fc. The earlier
+RE-002-node115-tokio-vec-container-probes packet registered this
+outer loop using a stand-in element. Here the Rust reply uses a
+vector at +56 with 216-byte elements. Each iteration calls 0x2ee8750,
+also reached while unwinding. Only this inner FDE is new.
+
+0x2ef89b0 calls 0x2f05e40, whose states entry 0x2ec1280 passes
+the first and subsequent rows to 0x2f05f60 with stride 216. Call
+order and address calculations in the serializer identify the
+following seven releases in 0x2ee8750..0x2ee8812.
+
+| Offset | Serializer field | Allocation bytes per capacity unit |
+| ---: | --- | ---: |
+| 16 | spec.name | 1 |
+| 168 | fullName (optional) | 1 |
+| 48 | spots | 8 |
+| 72 | totalGenesisBalanceWei | 1 |
+| 96 | userGenesisBalances | 32 |
+| 120 | existingTokenGenesisBalances | 16 |
+| 144 | blacklistUsers | 20 |
+
+The name layout follows the spec entry tail at 0x2ebcdfa to
+0x2f05b70. The row frees fullName before spots despite its higher
+offset. The Rust declaration preserves this order and lets rustc
+choose storage positions. The 194-byte function has 28 raw differences
+in seven GOTPCREL fields, zero elsewhere. Doubling the existing
+balance stride changes +147. Widening blacklist rows to 28 bytes
+gave 197 bytes. Element internals and the auction prefix are layout
+models. The outer loop receives no additional credit.
+
 ## Evidence
 
 Run from the root with pyelftools and Capstone. The verifier reuses
@@ -41,7 +74,7 @@ offsets, FDEs, function edges and bindings. Every four-byte operand
 has addend -4 and an initial value of zero. The verifier enforces a
 one-to-one mapping and checks sdallocx slot 0x64df4a0 against its
 RELATIVE addend 0x635de30. No placement, literal or jump table in
-the compared destructor. Flipping the first instruction or redirecting
+the compared destructors. Flipping the first instruction or redirecting
 each operand independently must fail.
 
 ```sh
@@ -54,5 +87,4 @@ python3 "$d/verify.py" --rebuild
 See offline.log for versions and output. Tests use the host allocator.
 No captured execution. No new credit for serializer, allocator, tree
 internals or exception data. Whole-component coverage remains unknown
-and identity stays false. Next follow the deployment response into its
-individual token rows.
+and identity stays false. Next examine the per-DEX cleanup in slot 2.

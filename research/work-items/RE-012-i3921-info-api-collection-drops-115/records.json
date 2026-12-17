@@ -41,6 +41,61 @@
           "symbol": "sdallocx"
         }
       ]
+    },
+    "DeployState": {
+      "symbol": "_ZN4core3ptr39drop_in_place$LT$probe..DeployState$GT$17h2f103f9f77775915E.llvm.157519666868299107",
+      "body": "534889fb488b77104885f6740c488b7b1831d2ff1500000000488bb3a80000004889f048f7d87011730f488bbbb000000031d2ff1500000000488b73304885f67410488b7b3848c1e60331d2ff1500000000488b73484885f6740c488b7b5031d2ff1500000000488b73604885f67410488b7b6848c1e60531d2ff1500000000488b73784885f67413488bbb8000000048c1e60431d2ff1500000000488b83900000004885c07418488bbb9800000048c1e002488d348031d25bff25000000005bc3",
+      "entries": [
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 53,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 78,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 99,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 124,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 152,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 188,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        }
+      ]
     }
   },
   "bindings": {
@@ -48,6 +103,71 @@
     "sdallocx": 105772192
   },
   "edges": [
+    [
+      49252784,
+      81,
+      49307200
+    ],
+    [
+      49307200,
+      76,
+      49025664
+    ],
+    [
+      49025664,
+      220,
+      49307488
+    ],
+    [
+      49025664,
+      294,
+      49307488
+    ],
+    [
+      49307488,
+      125,
+      49007936
+    ],
+    [
+      49307488,
+      174,
+      49000880
+    ],
+    [
+      49307488,
+      246,
+      49312032
+    ],
+    [
+      49307488,
+      386,
+      49006992
+    ],
+    [
+      49307488,
+      409,
+      49312096
+    ],
+    [
+      49307488,
+      428,
+      49312288
+    ],
+    [
+      49307488,
+      453,
+      49312160
+    ],
+    [
+      49294976,
+      48,
+      49186640
+    ],
+    [
+      49294976,
+      144,
+      49186640
+    ],
     [
       49238400,
       81,
@@ -126,6 +246,101 @@
         "landing": 49288726,
         "unwind": 49288732,
         "length": 40
+      }
+    },
+    {
+      "name": "DeployState",
+      "start": 49186640,
+      "end": 49186834,
+      "target_sha256": "49073a1643e60b84ac5d47c000aae4999c6094be3c3fc37c0c0266c7bb6b371c",
+      "source_body_sha256": "e160b395e2f5cef5e4f0641898949d3b64dbbd232830f6fa8a3a2a5451d95294",
+      "raw_diff_offsets": [
+        21,
+        22,
+        23,
+        24,
+        53,
+        54,
+        55,
+        56,
+        78,
+        79,
+        80,
+        81,
+        99,
+        100,
+        101,
+        102,
+        124,
+        125,
+        126,
+        127,
+        152,
+        153,
+        154,
+        155,
+        188,
+        189,
+        190,
+        191
+      ],
+      "non_reloc_diffs": 0,
+      "relocations": [
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 53,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 78,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 99,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 124,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 152,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 188,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        }
+      ],
+      "source_offset": 40,
+      "fde": 14301128,
+      "arm": {
+        "index": 23,
+        "arm": 49288209,
+        "call": 49288268,
+        "wrapper": 49252784,
+        "normal": 49288276,
+        "drop": 49294976,
+        "landing": 49288694,
+        "unwind": 49288700,
+        "length": 195
       }
     }
   ]

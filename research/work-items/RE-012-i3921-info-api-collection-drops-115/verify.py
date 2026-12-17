@@ -23,9 +23,23 @@ TREE = 0x2F0E190
 # (Response slot, direct cleanup, compared function, relocation destinations)
 DROPS = {
     "Health": (39, 0x2F02B40, 0x2F02B40, [TREE, FREE]),
+    "DeployState": (23, 0x2F02E80, 0x2EE8750, [FREE] * 7),
 }
 # FDE start, instruction offset, direct callee
 EDGES = [
+    (0x2EF89B0, 0x51, 0x2F05E40),
+    (0x2F05E40, 0x4C, 0x2EC1280),
+    (0x2EC1280, 0xDC, 0x2F05F60),
+    (0x2EC1280, 0x126, 0x2F05F60),
+    (0x2F05F60, 0x7D, 0x2EBCD40),
+    (0x2F05F60, 0xAE, 0x2EBB1B0),
+    (0x2F05F60, 0xF6, 0x2F07120),
+    (0x2F05F60, 0x182, 0x2EBC990),
+    (0x2F05F60, 0x199, 0x2F07160),
+    (0x2F05F60, 0x1AC, 0x2F07220),
+    (0x2F05F60, 0x1C5, 0x2F071A0),
+    (0x2F02E80, 0x30, 0x2EE8750),
+    (0x2F02E80, 0x90, 0x2EE8750),
     (0x2EF5180, 0x51, 0x2F0FD90),
     (0x2F0FD90, 0x4C, 0x2EBF8B0),
     (0x2EBF8B0, 0x164, 0x2EAE410),
@@ -49,6 +63,7 @@ def build(control=False):
         src = (HERE / "src/main.rs").read_text()
         if control:
             src = src.replace("pub value: f64,", "pub value: [f64; 3],")
+            src = src.replace("existing: Vec<[u64; 2]>", "existing: Vec<[u64; 4]>")
         (path / "src").mkdir()
         (path / "src/main.rs").write_text(src)
         subprocess.run(BUILD, cwd=path, check=True)
@@ -119,7 +134,7 @@ def verify(objects):
     records, bindings, bodies = [], {}, b""
     for name, (index, direct, start, _) in DROPS.items():
         arm = arms[index]
-        require(arm["drop"] == direct and arm["wrapper"] in {a for a, _, _ in EDGES}, "arm")
+        require(arm["drop"] == direct and arm["wrapper"] == {39: 0x2EF5180, 23: 0x2EF89B0}[index], "arm")
         obj = objects[name]
         raw = read(elf, ".text", start, fdes[start]["end"] - start)
         row = compare(name, obj, raw, bindings)
@@ -158,7 +173,7 @@ def main():
             a = bytes.fromhex(saved["objects"][name]["body"])
             b = bytes.fromhex(variant[name]["body"])
             diffs = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
-            require(len(a) == len(b) and diffs == {"Health": [30]}[name], "variant drift")
+            require(len(a) == len(b) and diffs == {"Health": [30], "DeployState": [147]}[name], "variant drift")
             print(name, "two builds agree, changed layout rejected at offsets", diffs)
     records, bodies = verify(saved["objects"])
     require(saved == records and bodies == (HERE / "bodies.bin").read_bytes(), "packet drift")

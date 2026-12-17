@@ -11649,6 +11649,33 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2ee8750",
+      "label": "DeployState response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49186640,
+      "end": 49186834,
+      "target_body_sha256": "49073a1643e60b84ac5d47c000aae4999c6094be3c3fc37c0c0266c7bb6b371c",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 40,
+        "length": 194,
+        "body_sha256": "e160b395e2f5cef5e4f0641898949d3b64dbbd232830f6fa8a3a2a5451d95294"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          1,
+          "relocations"
+        ]
+      }
     }
   ]
 }

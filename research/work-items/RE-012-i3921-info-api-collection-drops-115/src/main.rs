@@ -49,6 +49,7 @@ pub struct Health {
     pub health: f64,
 }
 fn main() {
+    std::hint::black_box(std::ptr::drop_in_place::<DeployReply> as unsafe fn(*mut DeployReply));
     std::hint::black_box(std::ptr::drop_in_place::<Health> as unsafe fn(*mut Health));
 }
 #[cfg(test)]
@@ -93,5 +94,71 @@ mod tests {
                 }));
             }
         }
+    }
+}
+pub struct Spec {
+    pub name: String,
+    pub decimals: [u8; 2],
+}
+pub struct DeployState {
+    pub token: u64,
+    pub spec: Spec,
+    pub full_name: Option<String>,
+    pub fee: f64,
+    pub spots: Vec<u64>,
+    pub max_supply: Option<f64>,
+    pub hyperliquidity: f64,
+    pub total: String,
+    pub users: Vec<([u8; 20], u64)>,
+    pub existing: Vec<[u64; 2]>,
+    pub blacklist: Vec<[u8; 20]>,
+}
+#[repr(C)]
+pub struct DeployReply {
+    pub auction: [u64; 7],
+    pub states: Vec<DeployState>,
+}
+
+#[test]
+fn deployment_layout() {
+    use std::mem::{offset_of, size_of};
+    assert_eq!(offset_of!(DeployReply, states), 56);
+    assert_eq!(size_of::<DeployState>(), 216);
+    assert_eq!(offset_of!(DeployState, spec), 16);
+    assert_eq!(offset_of!(DeployState, full_name), 168);
+    assert_eq!(offset_of!(DeployState, spots), 48);
+    assert_eq!(offset_of!(DeployState, total), 72);
+    assert_eq!(offset_of!(DeployState, users), 96);
+    assert_eq!(offset_of!(DeployState, existing), 120);
+    assert_eq!(offset_of!(DeployState, blacklist), 144);
+    assert_eq!(offset_of!(DeployState, token), 192);
+    assert_eq!(offset_of!(DeployState, fee), 200);
+    assert_eq!(offset_of!(DeployState, hyperliquidity), 208);
+}
+#[test]
+fn deployment_rows() {
+    for n in [0, 1, 2] {
+        let states = (0..n)
+            .map(|id| DeployState {
+                token: id,
+                spec: Spec {
+                    name: "X".into(),
+                    decimals: [0, 0],
+                },
+                full_name: (id != 0).then(|| "Token".into()),
+                fee: 0.,
+                spots: vec![0],
+                max_supply: None,
+                hyperliquidity: 0.,
+                total: String::new(),
+                users: vec![([0; 20], 1)],
+                existing: vec![[1, 2]],
+                blacklist: vec![[0; 20]],
+            })
+            .collect();
+        drop(std::hint::black_box(DeployReply {
+            auction: [0; 7],
+            states,
+        }));
     }
 }
