@@ -28,13 +28,13 @@ Full-scope acceptance reviewed on **2026-12-17**.
 | [Staking and validator lifecycle](COMPONENTS.md#staking) | 3/4 | 75% | 640,232 | 551 |
 | [DEX registry](COMPONENTS.md#dex-registry) | 3/4 | 75% | 487,654 | 482 |
 | [Remaining L1 state helpers](COMPONENTS.md#l1-shared) | 3/4 | 75% | 82,877 | 164 |
-| [Info API](COMPONENTS.md#info-api) | 3/4 | 75% | 172,910 | 420 |
+| [Info API](COMPONENTS.md#info-api) | 3/4 | 75% | 173,802 | 422 |
 | [EVM JSON-RPC](COMPONENTS.md#evm-rpc) | 3/4 | 75% | 81,617 | 74 |
 | [Global configuration](COMPONENTS.md#constants) | 4/4 | 100% | 36,419 | 48 |
 
 Accepted full-scope gates: **70/92**.
 
-**365 active Rust implementation areas · 365 top-level Cargo manifests · 8939 #115 research work items.**
+**365 active Rust implementation areas · 365 top-level Cargo manifests · 8940 #115 research work items.**
 
 These inventory counts describe available work, not completed components.
 
@@ -48,16 +48,16 @@ These inventory counts describe available work, not completed components.
 | Components fully built | 23/23 | 100.00% |
 | Components with full behavioral validation | 23/23 | 100.00% |
 | Components with full code/data identity | 1/23 | 4.35% |
-| Target .text bytes compared | 55,481,252/83,719,936 | 66.27006% |
-| Target .text bytes raw-equal | 53,432,325/83,719,936 | 63.82270% |
-| Target .text bytes relocation-qualified | 55,272,808/83,719,936 | 66.02108% |
-| Whole-ELF bytes compared | 55,481,252/105,896,032 | 52.39219% |
-| Whole-ELF bytes raw-equal | 53,432,325/105,896,032 | 50.45734% |
-| First-party .text bytes compared | 13,173,223/83,719,936 | 15.73487% |
-| Indexed unwind starts with a comparison window at the same address | 112,714/135,313 | 83.29872% |
+| Target .text bytes compared | 55,482,144/83,719,936 | 66.27113% |
+| Target .text bytes raw-equal | 53,433,097/83,719,936 | 63.82362% |
+| Target .text bytes relocation-qualified | 55,273,700/83,719,936 | 66.02215% |
+| Whole-ELF bytes compared | 55,482,144/105,896,032 | 52.39303% |
+| Whole-ELF bytes raw-equal | 53,433,097/105,896,032 | 50.45807% |
+| First-party .text bytes compared | 13,174,115/83,719,936 | 15.73594% |
+| Indexed unwind starts with a comparison window at the same address | 112,716/135,313 | 83.30020% |
 | Component work areas with registered Rust paths | 23/23 | 100.00% |
 | Active `src/` Rust areas registered in `components.json` | 365/365 | 100.00% |
-| Research work items with top-level `MANIFEST.sha256`/`manifest.sha256` | 8,824/8,939 | 98.71% |
+| Research work items with top-level `MANIFEST.sha256`/`manifest.sha256` | 8,825/8,940 | 98.71% |
 | Tracked research questions with reviewed evidence | 4/5 | 80.00% |
 
 Gate percentages require acceptance of the full component scope.
@@ -109,9 +109,9 @@ Both complete source and target extents are authenticated. These candidates have
 
 ## Full target coverage
 
-Compared .text: 55,481,252/83,719,936 bytes (66.27006%). Raw-equal positions: 53,432,325/83,719,936 (63.82270%). Whole ELF reproduced: no.
+Compared .text: 55,482,144/83,719,936 bytes (66.27113%). Raw-equal positions: 53,433,097/83,719,936 (63.82362%). Whole ELF reproduced: no.
 
-Of 135,313 node #115 unwind-index entries, 112,714 start at the address of a compared window. This counts starting addresses regardless of the window's end. The [byte coverage record](../research/catalogue/byte-coverage.json) lists the 13 compared windows that start elsewhere; their 62,925 bytes are included in the .text comparison above. See the [node #115 unwind-gap provider comparison](../research/work-items/RE-001-fde-gap-classes/README.md#source-providers-for-the-gap-islands).
+Of 135,313 node #115 unwind-index entries, 112,716 start at the address of a compared window. This counts starting addresses regardless of the window's end. The [byte coverage record](../research/catalogue/byte-coverage.json) lists the 13 compared windows that start elsewhere; their 62,925 bytes are included in the .text comparison above. See the [node #115 unwind-gap provider comparison](../research/work-items/RE-001-fde-gap-classes/README.md#source-providers-for-the-gap-islands).
 
 | Whole ELF bytes | .text bytes | Other executable bytes | Allocated data/metadata bytes | Zero-fill bytes |
 | ---: | ---: | ---: | ---: | ---: |
@@ -104111,6 +104111,8 @@ Of 135,313 node #115 unwind-index entries, 112,714 start at the address of a com
 | [Destructor of the boxed inner info-api request future behind 0x29efee0 (vtable 0x6442700)](../research/work-items/RE-015-node115-info-api-s64d-future-drop/records.json) | `0x29ee240..0x29ee28b` | first-party clean-room rebuild | 67/75 (89.33%) |
 | [Destructor of boxed inner info-api request futures with a String and 20 plain bytes (5 vtables, 80 B futures)](../research/work-items/RE-015-node115-info-api-s64d-future-drop/records.json) | `0x29efbf0..0x29efc0b` | first-party clean-room rebuild | 23/27 (85.19%) |
 | [Info service body](../research/work-items/RE-015-node115-info-api-identity-batch-11/records.json) | `0x29738e0..0x2977559` | first-party clean-room rebuild | 14,703/15,481 (94.97%) |
+| [OutcomeMeta JSON response serializer](../research/work-items/RE-012-i3921-info-api-outcome-meta-115/records.json) | `0x2f16a00..0x2f16b7a` | first-party clean-room rebuild | 330/378 (87.30%) |
+| [Outcome JSON response serializer](../research/work-items/RE-012-i3921-info-api-outcome-meta-115/records.json) | `0x2f16b80..0x2f16d82` | first-party clean-room rebuild | 442/514 (85.99%) |
 | [l1/raw_signature_tracker slice20 equality (0x5436860)](../research/work-items/RE-001-node115-first-party-byte-census/census.json) | `0x5436860..0x54368b6` | first-party clean-room rebuild | 86/86 (100.00%) |
 | [serde Visitor::expecting (struct Hyperliquidity) (0x2d4a550)](../research/work-items/RE-001-i3914-l1-shared-relocations/comparison.json) | `0x2d4a550..0x2d4a569` | first-party clean-room rebuild | 25/25 (100.00%) |
 | [serde Visitor::expecting (struct Hyperliquidity) (0x38db740)](../research/work-items/RE-001-i3914-l1-shared-relocations/comparison.json) | `0x38db740..0x38db759` | first-party clean-room rebuild | 25/25 (100.00%) |

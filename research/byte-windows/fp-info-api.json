@@ -11406,6 +11406,60 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-outcome-2f16a00",
+      "label": "OutcomeMeta JSON response serializer",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49375744,
+      "end": 49376122,
+      "target_body_sha256": "d345901e63ca6dff67adb6c4e13b885ff22af981a2ced856f85ea5fbf2e8141f",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-outcome-meta-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 0,
+        "length": 378,
+        "body_sha256": "bfcab9584f659e0f6dcb1dfc189658169b9873b02a03e526d3f4087fddfcc4ca"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-outcome-meta-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-outcome-meta-115/records.json",
+        "pointer": [
+          "records",
+          0,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-outcome-2f16b80",
+      "label": "Outcome JSON response serializer",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49376128,
+      "end": 49376642,
+      "target_body_sha256": "444bbf5b268bedcebbb84e5b5c71178cf570c6d32014d9db286d3c2eb851e41a",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-outcome-meta-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 378,
+        "length": 514,
+        "body_sha256": "6b820601b04322b67e398b5218af53a700f2cef91d40d2240ffddcf9585cfb00"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-outcome-meta-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-outcome-meta-115/records.json",
+        "pointer": [
+          "records",
+          1,
+          "relocations"
+        ]
+      }
     }
   ]
 }
