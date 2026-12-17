@@ -11973,6 +11973,87 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-web-cleanup-2f03390",
+      "label": "Web Release response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49296272,
+      "end": 49297571,
+      "target_body_sha256": "a66ef4b4c35844e2163ca10e7998de04ae93a028b3311b0dc6179ea275ab4c60",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 0,
+        "length": 1299,
+        "body_sha256": "c379f3d01388288a40f9f28304de1fcd02e7f8311713c1761ad7a4651287cba7"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/records.json",
+        "pointer": [
+          "records",
+          0,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-web-cleanup-2f03f70",
+      "label": "Web WebSpot response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49299312,
+      "end": 49299736,
+      "target_body_sha256": "57858b9cccb1a60347cabed0e20b11c40bcd0a4c4d6358f780d53a0e2ffb3c82",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 1299,
+        "length": 424,
+        "body_sha256": "ebf7d8a92c535daaf9289572b07dd6f000b076a088b627b34b0225eab862edbb"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/records.json",
+        "pointer": [
+          "records",
+          1,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-web-cleanup-2f03d80",
+      "label": "Web Twaps response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49298816,
+      "end": 49299300,
+      "target_body_sha256": "8280c0b5164163995a48dd8ab524db073936e84c78ccf849493aa6a514552d50",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 1723,
+        "length": 484,
+        "body_sha256": "3dd50dd521343900ac961340b59045d8f57d6306bdc3fc17dbf6bcf1b06654ee"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-web-cleanup-115/records.json",
+        "pointer": [
+          "records",
+          2,
+          "relocations"
+        ]
+      }
     }
   ]
 }
