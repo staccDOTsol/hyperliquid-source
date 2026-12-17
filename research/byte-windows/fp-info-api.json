@@ -11838,6 +11838,60 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-subaccounts-2f025a0",
+      "label": "Subaccounts Batch response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49292704,
+      "end": 49292910,
+      "target_body_sha256": "033dc5867e5d065b95901f4b15a48659346e71671e634137743db9ff090c687c",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 1063,
+        "length": 206,
+        "body_sha256": "4ec1f2fc7d42e0aa9fc741b490a236c55422f50e46185abcf8f951b5e48df1a0"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+        "pointer": [
+          "records",
+          5,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-subaccounts-2ee8360",
+      "label": "Subaccounts Multi response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49185632,
+      "end": 49185813,
+      "target_body_sha256": "b05337b20e5af7c8f779d45142a30562555c11100030ba4692f986e98f95b02d",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 1269,
+        "length": 181,
+        "body_sha256": "c7e9a53ebb93c8cf3e463a250e66a41a0e74a5dfd53ba5deaa3d9546347781d7"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+        "pointer": [
+          "records",
+          6,
+          "relocations"
+        ]
+      }
     }
   ]
 }

@@ -18,6 +18,7 @@ NODE, SHA, BUILD = (base[k] for k in ("NODE", "SHA", "BUILD"))
 require, read, resolve, sha = (base[k] for k in ("require", "read", "resolve", "sha"))
 FREE, PANIC, RESUME = 0x64DF4A0, 0x64DF4C0, 0x63F0A50
 TREE, OPTIONAL = 0x2F0D7C0, 0x2EE7500
+BATCH, MULTI, DEX_TREE, RING, NEXT = 0x2F025A0, 0x2EE8360, 0x2F0E030, 0x2EE1800, 0x2F09600
 REPLY, ROWS, SINGLE, SPOT = 0x2F02540, 0x2EEAA80, 0x2EE82B0, 0x2EE9C30
 # Expected edges in object relocation order. Optional already has a foundation window.
 FUNCTIONS = {
@@ -26,14 +27,25 @@ FUNCTIONS = {
     "Single": (SINGLE, [FREE, FREE, FREE, SPOT]),
     "Spot": (SPOT, [FREE]*5 + [TREE, FREE, TREE, FREE, TREE, OPTIONAL, OPTIONAL, RESUME, PANIC]),
     "Optional": (OPTIONAL, [FREE, TREE]),
+    "Batch": (BATCH, [MULTI, FREE, MULTI, FREE, RESUME, PANIC]),
+    "Multi": (MULTI, [FREE, DEX_TREE, RING, FREE, SPOT, FREE, SPOT, RESUME, PANIC]),
+    "DexTree": (DEX_TREE, [NEXT, FREE, NEXT]),
+    "Ring": (RING, [FREE, FREE]),
 }
 PADS = {
+    BATCH: [(0x40, 0x7E, 0), (0x9F, 0xC8, 1)],
+    MULTI: [(0x39, 0x9C, 0), (0x47, 0x78, 0), (0xA2, 0xAF, 1)],
     REPLY: [(0x13, 0x3B, 0)],
     ROWS: [(0x52, 0x116, 0), (0x12F, 0x141, 1)],
     SPOT: [(0xF0, 0x182, 0), (0x121, 0x17D, 0), (0x189, 0x1A2, 1), (0x195, 0x1A2, 1)],
 }
 # Serializer path, including tail transfers.
 EDGES = [
+    (0x2EFAC90, 0x220, 0x2EB17E0),
+    (0x2EB17E0, 0x41, 0x2F13750), (0x2EB17E0, 0x96, 0x2F13750),
+    (0x2F13750, 0xDE, 0x2EC1920), (0x2EC1920, 0x179, 0x2EAEFC0),
+    (0x2EAEFC0, 0x436, 0x2F13FB0), (0x2F13750, 0xF0, 0x2F16000),
+    (0x2F13750, 0x10E, 0x2F15EC0),
     (0x2EF6040, 0x220, 0x2EB4BB0),
     (0x2EB4BB0, 0x41, 0x2F135D0), (0x2EB4BB0, 0x96, 0x2F135D0),
     (0x2F135D0, 0xDE, 0x2EC96E0), (0x2EC96E0, 0xBA, 0x2F13FB0),
@@ -50,6 +62,7 @@ EDGES = [
 def build(control=False):
     src = (HERE / "src/main.rs").read_text()
     if control:
+        src = src.replace("abstraction: Option<u8>", "abstraction: Option<u64>")
         for n in (3, 11):
             src = src.replace(f"rest: [u64; {n}]", f"rest: [u64; {n+1}]")
     found = {}
@@ -76,6 +89,13 @@ def build(control=False):
                     if any("probe..Single$GT$" in table.get_symbol(r["r_info_sym"]).name
                            for r in rela.iter_relocations()):
                         names.append("Rows")
+                if "Drop$GT$4drop17h" in sym.name:
+                    if "vec_deque..VecDeque" in sym.name:
+                        names.append("Ring")
+                    if "btree..map..BTreeMap" in sym.name and any(
+                            "dying_next" in table.get_symbol(r["r_info_sym"]).name
+                            for r in rela.iter_relocations()):
+                        names.append("DexTree")
                 if not names:
                     continue
                 name, = names
@@ -128,7 +148,9 @@ def compare(name, objects, raw, bindings, *, va=None):
         else:
             require(row["kind"] == 4 and ins.imm_size == 4 and ins.mnemonic in ("call", "jmp"),
                     "direct")
-            if target == TREE:
+            if target == NEXT:
+                require("btree3map25IntoIter" in symbol and "10dying_next17h" in symbol, "iterator")
+            elif target == TREE:
                 require("btree..map..BTreeMap" in symbol and "Drop$GT$4drop17h" in symbol, "tree")
             else:
                 require(symbol == ("_Unwind_Resume" if target == RESUME else local[target]),
@@ -151,6 +173,8 @@ def verify(objects):
     fdes = {f["start"]: f for f in base["eh_frame_records"](data)[1]}
     arms = base["dispatch"](elf, fdes)
     require(arms[19]["wrapper"] == 0x2EF6040 and arms[19]["drop"] == REPLY, "dispatch")
+    require(arms[20]["wrapper"] == 0x2EFAC90 and arms[20]["drop"] == BATCH
+            and NEXT in fdes, "per-DEX dispatch")
     dyn = elf.get_section_by_name(".rela.dyn").data()
     require([(p, r, a) for p, r, a in struct.iter_unpack("<QQq", dyn) if p in (FREE, PANIC)]
             == [(FREE, 8, 0x635DE30), (PANIC, 8, 0x1680CAB)] and TREE in fdes, "helper binding")
@@ -211,7 +235,7 @@ def verify(objects):
     print("0x2f03f70 excluded, both optional-map calls go to 0x2f02700 instead of 0x2ee7500")
     return dict(work_item=HERE.name, component="info-api", target=NODE, sha256=SHA,
                 build=BUILD, objects=objects, bindings=bindings, edges=list(map(list, EDGES)),
-                dispatch=arms[19], cleanup=tables, records=records), bodies
+                dispatch=arms[19:21], cleanup=tables, records=records), bodies
 
 
 def reject(name, objects, raw, reason, **kwargs):
@@ -234,7 +258,9 @@ def main():
         require(build() == saved["objects"] == build(), "object drift")
         variant = build(control=True)
         for name, (size, first) in {"Reply": (94, 36), "Rows": (327, 35),
-                                    "Single": (160, 83), "Spot": (440, 24)}.items():
+                                    "Single": (160, 83), "Spot": (440, 24),
+                                    "Batch": (206, 57), "Multi": (175, 11),
+                                    "Ring": (461, 9)}.items():
             a = bytes.fromhex(saved["objects"][name]["body"])
             b = bytes.fromhex(variant[name]["body"])
             require(len(b) == size and a[:first] == b[:first] and a[first] != b[first],

@@ -67,6 +67,7 @@ pub struct Single {
 }
 pub struct Reply(pub Option<Vec<Single>>);
 fn main() {
+    std::hint::black_box(std::ptr::drop_in_place::<Batch> as unsafe fn(*mut Batch));
     std::hint::black_box(std::ptr::drop_in_place::<Reply> as unsafe fn(*mut Reply));
 }
 
@@ -99,7 +100,7 @@ mod tests {
         assert_eq!(size_of::<(String, [u64; 2])>(), 40);
     }
 
-    fn row(n: usize) -> Single {
+    pub(super) fn row(n: usize) -> Single {
         let pairs = || (0..n).map(|k| (k as u64, 0.0));
         Single {
             name: "sub".into(),
@@ -143,5 +144,56 @@ mod tests {
         ] {
             drop(std::hint::black_box(Reply(rows)));
         }
+    }
+}
+
+pub enum DexStates {
+    Ring(VecDeque<(String, Clearing)>),
+    Tree(BTreeMap<String, Clearing>),
+}
+pub struct Multi {
+    pub name: String,
+    pub user: [u8; 20],
+    pub master: [u8; 20],
+    pub states: DexStates,
+    pub spot: Spot,
+    pub abstraction: Option<u8>,
+}
+pub struct Batch(pub Option<Vec<Multi>>);
+
+#[test]
+fn multi_layout() {
+    use std::mem::{offset_of, size_of};
+    assert_eq!(size_of::<Multi>(), 272);
+    assert_eq!(offset_of!(Multi, spot), 0);
+    assert_eq!(offset_of!(Multi, name), 168);
+    assert_eq!(offset_of!(Multi, states), 192);
+    assert_eq!(offset_of!(Multi, user), 224);
+    assert_eq!(offset_of!(Multi, master), 244);
+    assert_eq!(offset_of!(Multi, abstraction), 264);
+    assert_eq!(size_of::<(String, Clearing)>(), 136);
+}
+
+#[test]
+fn multi_states() {
+    drop(std::hint::black_box(Batch(None)));
+    for n in [0, 1, 16] {
+        let pairs = || (0..n).map(|i| (i.to_string(), tests::row(i).clearing));
+        let mut ring: VecDeque<_> = pairs().collect();
+        if let Some(first) = ring.pop_front() {
+            ring.push_back(first);
+        }
+        let rows = [DexStates::Tree(pairs().collect()), DexStates::Ring(ring)]
+            .into_iter()
+            .map(|states| Multi {
+                name: "multi".into(),
+                user: [0; 20],
+                master: [1; 20],
+                states,
+                spot: tests::row(n).spot,
+                abstraction: None,
+            })
+            .collect();
+        drop(std::hint::black_box(Batch(Some(rows))));
     }
 }

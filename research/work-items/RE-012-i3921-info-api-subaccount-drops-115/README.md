@@ -53,6 +53,43 @@ A plain two-word prefix instead gave 149 bytes for Single. The
 numeric types, opaque words and original source declarations are
 unresolved. No serializer or constructor credit here.
 
+## Slot 20
+
+The second wrapper at 0x2efac90 reaches 0x2eb17e0 and then
+0x2f13750. The dispatcher calls it at 0x2f0115e and calls the
+same optional vector destructor from 0x2f01166 and 0x2f01708.
+Two more previously unregistered FDEs now match outside relocations.
+
+| Start .. exclusive end | Rust ownership model | Bytes | Raw differences | Relocations |
+|---|---|---:|---:|---:|
+| 0x2f025a0..0x2f0266e | Optional vector of per-DEX rows | 206 | 24 | 6 |
+| 0x2ee8360..0x2ee8415 | One per-DEX row | 181 | 31 | 9 |
+
+The outer loop advances 272 bytes and calls 0x2ee8360 on both
+paths. Its normal call selects pad +0x7e and the cleanup call
+selects +0xc8. The serializer takes the same name and spot fields
+as slot 19, with the addresses now at +224 and +244. The abstraction
+test uses +264. The model uses an optional byte for layout only.
+
+At +192 the serializer passes dexToClearinghouseState to 0x2ec1920.
+0x2eaefc0 advances 136 bytes per contiguous pair, takes the value
+at +24 and calls the same clearinghouse serializer 0x2f13fb0 as
+slot 19. The destructor first frees name. A high-bit-only word at
++192 selects the tree at +200. Otherwise the deque drops both spans
+and conditionally frees capacity times 136. The verifier compares
+both full helper bodies as controls only. 0x2f0e030 (339 bytes)
+already has a dependency window. 0x2ee1800 (478 bytes) is a generic
+VecDeque specialization. Both bind to the symbols called by Multi.
+The tree and deque calls select pads +0x9c and +0x78. Both paths
+finish with the shared spot drop at 0x2ee9c30. The variant widens
+abstraction as well as the position and clearing layouts.
+
+After both additions, the sibling collection-drops packet's
+`verify.py --coverage` reports 30 of 34 direct pairs registered,
+4,816 of 6,973 bytes including dependency windows. The remaining
+direct pairs are 0x2f02b70, 0x2f03390, 0x2f03ca0 and 0x2f03f70.
+This is a snapshot of the dispatcher subset, not a component denominator.
+
 ## Evidence
 
 Run from the root with pyelftools and Capstone. The verifier reuses
@@ -84,4 +121,4 @@ single operand must fail. A wider balance, position and clearing
 layout must change all four bodies. The verifier also rejects the
 424-byte twin at 0x2f03f70. It has equal non-relocation bytes but
 both cleanup calls target 0x2f02700. No captured execution or gate
-change. Next check slot 20 and its distinct per-DEX row layout.
+change. Next check the margin tables in slot 3.
