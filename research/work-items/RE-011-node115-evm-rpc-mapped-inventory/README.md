@@ -11,26 +11,29 @@
 
 ## Unified Inventory
 
-The #3922 slice B refresh adds the 615-byte permit selector at
-`0x2a353d0` and updates the registration flags on four store polls.
+The #3922 slice B refresh adds the [permit selector](../RE-011-i3922-permit-selection/README.md)
+at `0x2a353d0` and the [request address lookup](../RE-011-i3922-request-ip/README.md)
+at `0x2a06530`. The latter accounts for 13 additional internal calls.
+The selector is behind a lock scope outside the union, so the direct
+graph does not reach it. Registration flags also reflect the four
+store polls, archive range poll and timed permit acquisition.
+
 Only rows in `0x2a00000..0x2b00000` were refreshed from the verifier's
 live derivation. All other row labels and flags retain the original
 snapshot. The table counts those flags. The live registry also included
-three later registrations outside slice B, for 184 total at review.
-The union and branch summary use all 207 distinct FDEs. The selector
-is behind a lock scope outside that union, so the direct graph does not
-reach it. See [permit selection](../RE-011-i3922-permit-selection/README.md).
+three later registrations outside slice B, for 187 total at review.
+The union and branch summary use all 208 distinct FDEs.
 
 | Metric | Count |
 | --- | ---: |
 | Closure FDEs (`RE-011-node115-evm-rpc-closure`) | 48 |
-| Registered `evm-rpc` byte-windows (all exact FDE extents) | 181 |
+| Registered `evm-rpc` byte-windows (all exact FDE extents) | 184 |
 | Bracketed residual FDEs (`RE-001-node115-fde-residual-ledger`, `first-party:evm-rpc`) | 5 |
 | FDEs that load the address of a JSON-RPC method-name literal | 11 |
-| **Unified distinct `#115` FDEs** | **207** |
-| **Unified `.text` span** | **201,492 B** |
-| Of which registered windows | 181 FDEs / 89,777 B |
-| Of which without a registered window (matching frontier) | 26 FDEs / 111,715 B |
+| **Unified distinct `#115` FDEs** | **208** |
+| **Unified `.text` span** | **201,963 B** |
+| Of which registered windows | 184 FDEs / 93,403 B |
+| Of which without a registered window (matching frontier) | 24 FDEs / 108,560 B |
 
 Residual status. Three of the five bracketed residuals (`0x2a24be0`, `0x2a25500`, `0x2a25e50`) are registered windows now. `0x2a238e0` and `0x2a26d40` are not, and both are in the closure list. The registry-derived readiness record was pinned earlier and still counts all five.
 
@@ -49,7 +52,7 @@ All 29 method-name literals are re-read from `.rodata`. Each has a load-address 
 
 ## Call-Graph Census
 
-Edges are direct `E8`/`E9` landings on FDE starts, so indirect calls are not resolved. The three registration FDEs (`0x2a05f60`, `0x2e375a0`, `0x17512c0`) reach only one other inventory FDE by direct branches. Async futures are reached through relocated vtable and data pointers. 87 `.data.rel.ro`/`.data` `RELATIVE` relocations point at inventory FDEs, which seeds 127 more FDEs. 76 are unreached by either method, including the permit selector and 34 forwarder drop-glue copies. There are 177 edges internal to the set. Edges that leave it go to `foundation` (405), `storage` (37), `transport` (2), `action-wire` (1), `evm` (1) and `info-api` (1), plus 162 distinct callees not in any registered window. `total_function_windows` for `identity` therefore stays null.
+Edges are direct `E8`/`E9` landings on FDE starts, so indirect calls are not resolved. The three registration FDEs (`0x2a05f60`, `0x2e375a0`, `0x17512c0`) reach only one other inventory FDE by direct branches. Async futures are reached through relocated vtable and data pointers. 87 `.data.rel.ro`/`.data` `RELATIVE` relocations point at inventory FDEs, which seeds 128 more FDEs. 76 are unreached by either method, including the permit selector and 34 forwarder drop-glue copies. There are 190 edges internal to the set. Edges that leave it go to `foundation` (428), `storage` (37), `transport` (2), `action-wire` (1), `evm` (1) and `info-api` (1), plus 160 distinct callees not in any registered window. `total_function_windows` for `identity` therefore stays null.
 
 ## Reproduce
 

@@ -93,10 +93,11 @@ start_va	end_va	size	in_closure	in_registered	in_bracketed_residual	in_method_xr
 0x29eb9c0	0x29eba26	102	0	1	0	0	data_pointer	evm-rpc eth_getBlockTransactionCountByNumber handler cancellation (0x29eb9c0)
 0x29ebc30	0x29ebc9f	111	0	1	0	0	data_pointer	evm-rpc eth_getTransactionByBlockHashAndIndex handler cancellation (0x29ebc30)
 0x29ebe70	0x29ebed6	102	0	1	0	0	data_pointer	evm-rpc eth_getTransactionByBlockNumberAndIndex handler cancellation (0x29ebe70)
-0x2a04070	0x2a0465c	1516	1	0	0	0	data_pointer	closure: evm_rpc/src/expensive_call_limiter.rs:56,evm_rpc/src/expensive_call_limiter.rs:57
+0x2a04070	0x2a0465c	1516	1	1	0	0	data_pointer	evm-rpc expensive_call_limiter.rs:56 permit acquisition poll (0x2a04070)
 0x2a05f60	0x2a06528	1480	0	1	0	1	root	evm-rpc core builder (0x2a05f60)
+0x2a06530	0x2a06707	471	0	1	0	0	data_pointer	evm-rpc request context with IpAddr extension (0x2a06530)
 0x2a06710	0x2a07039	2345	0	1	0	0	data_pointer	evm-rpc evm_rpc.rs:454 eth_latestBlockNumber lock-scoped handler (0x2a06710)
-0x2a0acc0	0x2a0b327	1639	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_store.rs:465
+0x2a0acc0	0x2a0b327	1639	1	1	0	0	data_pointer	evm-rpc evm_store.rs:465 complete archive range poll (0x2a0acc0)
 0x2a0b330	0x2a0b969	1593	1	1	0	0	data_pointer	evm-rpc evm_store.rs:258 block view poll (0x2a0b330)
 0x2a0b970	0x2a0bf44	1492	1	1	0	0	data_pointer	evm-rpc evm_store.rs:342 block system-transactions future (0x2a0b970)
 0x2a0bf50	0x2a0c2ce	894	1	1	0	0	data_pointer	evm-rpc evm_store.rs:488 block lookup poll (0x2a0bf50)
