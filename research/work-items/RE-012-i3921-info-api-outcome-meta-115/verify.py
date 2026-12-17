@@ -32,8 +32,20 @@ FIELDS = {
         ("sideSpecs", 0x2EBE140), ("quoteToken", 0x2EC25A0),
         ("venue", 0x2EBB1B0), ("deployerFeeScale", 0x2EBFD30)]),
 }
+# Two already registered callers serve only as witnesses. They add no windows.
+FIELDS["Spec"] = (0x2F16D90, FIELDS["Outcome"][1])
+WITNESSES = {"Settlement", "LinkedQuestion"}
+FIELDS.update({
+    "Settlement": (0x2F16720, [
+        ("spec", 0x2EBDAD0), ("settleFraction", 0x2EBFD30),
+        ("details", 0x2EBC990), ("question", 0x2EC9FE0)]),
+    "LinkedQuestion": (0x2F16FA0, [
+        ("question", 0x2EC66B0), ("name", 0x2EBC990), ("description", 0x2EBC990)]),
+})
 # Response, vector entries (first and loop), side array and fee formatter.
 EDGES = {
+    0x2EF4FBF: 0x2F16720,
+    0x2EBDB8A: 0x2F16D90, 0x2ECA0BD: 0x2F16FA0, 0x2EC676A: 0x2F162C0,
     0x2EFED05: 0x2F16A00,
     0x2EC5C3C: 0x2F16B80, 0x2EC5C86: 0x2F16B80,
     0x2EC381C: 0x2F164A0, 0x2EC3866: 0x2F164A0,
@@ -113,7 +125,10 @@ def check_body(name, obj, raw, data, symbols, destinations):
     expected = []
     for key, va in fields:
         expected.extend([(2, key), (4, va)])
-    expected.extend([(2, "}"), (4, 0x2EE9E50), (9, 0x64E0B08), (4, 0x2EF3770)])
+    if name == "LinkedQuestion":
+        expected.extend([(9, 0x64E0B08), (4, 0x2EF3770), (4, 0x2EF3770)])
+    else:
+        expected.extend([(2, "}"), (4, 0x2EE9E50), (9, 0x64E0B08), (4, 0x2EF3770)])
     mask, bindings, relocs = set(), [], []
     for row, (kind, ref) in zip(obj["entries"], expected, strict=True):
         off, symbol = row["offset"], row["symbol"]
@@ -164,15 +179,20 @@ def compare(objects):
         require(data[off] in (0xE8, 0xE9) and addr(data, off+1, 4096) == callee
                 and callee in starts, f"edge {site:#x}")
     records, symbols, destinations = [], {}, {}
+    witnesses = []
     bodies = b""
     for name, (start, _) in FIELDS.items():
         fde, = [f for f in fdes if f["start"] == start]
         raw = data[start-4096:fde["end"]-4096]
         obj = objects[name]
         result = check_body(name, obj, raw, data, symbols, destinations)
-        result.update(fde=fde["fde"], source_offset=len(bodies))
-        records.append(result)
-        bodies += bytes.fromhex(obj["body"])
+        result.update(fde=fde["fde"])
+        if name in WITNESSES:
+            witnesses.append(result)
+        else:
+            result.update(source_offset=len(bodies))
+            records.append(result)
+            bodies += bytes.fromhex(obj["body"])
         # Reject a changed instruction, a redirected call, and a same-size wrong key.
         for pos in (0, obj["entries"][1]["offset"], None):
             bad = bytearray(raw)
@@ -188,13 +208,15 @@ def compare(objects):
             except ValueError:
                 continue
             raise ValueError("missed corruption")
-        print(name, hex(start), len(raw), "bytes,", len(result["raw_diff_offsets"]),
+        print("witness" if name in WITNESSES else "window", name, hex(start), len(raw), "bytes,", len(result["raw_diff_offsets"]),
               "raw differences,", len(result["relocations"]), "relocations, 0 other differences")
     require(set(destinations) - {0x64E0B08} <= starts | {x for x in destinations if x < 0xB9EA40},
             "call outside FDE starts")
+    require(objects["Outcome"]["symbol"] != objects["Spec"]["symbol"], "merged types")
+    require(records[1]["destinations"] == records[2]["destinations"], "spec binding drift")
     print(len(symbols), "unique bindings, GOT, literals, caller edges and corruption controls OK")
     return dict(work_item=HERE.name, component="info-api", target=NODE, sha256=SHA,
-                build=BUILD, objects=objects, records=records), bodies
+                build=BUILD, objects=objects, records=records, witnesses=witnesses), bodies
 
 
 def main():
@@ -213,8 +235,8 @@ def main():
                 require(objects == saved["objects"], "Rust object drift")
         with tempfile.TemporaryDirectory(dir=work) as tmp:
             variant = build(Path(tmp), variant=True)
-            sizes = {n: len(bytes.fromhex(v["body"])) for n, v in variant.items()}
-            require(all(sizes[n] != len(bytes.fromhex(objects[n]["body"])) for n in FIELDS),
+            sizes = {n: len(bytes.fromhex(v["body"])) for n, v in sorted(variant.items())}
+            require(all(sizes[n] != len(bytes.fromhex(objects[n]["body"])) for n in FIELDS if n not in WITNESSES),
                     "signed-zero variant survived")
             print("Two clean rebuilds agree. Rejected numeric-zero variant sizes", sizes)
     records, bodies = compare(saved["objects"])

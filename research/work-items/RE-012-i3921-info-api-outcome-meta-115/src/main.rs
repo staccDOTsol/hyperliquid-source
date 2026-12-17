@@ -32,7 +32,27 @@ fn main() {
         black_box(&<[Option<String>; 4]>::default()),
     )
     .unwrap();
+    let st = Settlement {
+        spec: Spec::default(),
+        settle_fraction: Scale(0.5),
+        details: String::new(),
+        question: Some(LinkedQuestion {
+            question: QuestionStatus::Active(1),
+            name: String::new(),
+            description: String::new(),
+        }),
+    };
+    entry(w, black_box("spec"), black_box(&st.spec)).unwrap();
+    entry(w, black_box("question"), black_box(&st.question)).unwrap();
+    entry(
+        w,
+        black_box("question"),
+        black_box(&QuestionStatus::Settled(2)),
+    )
+    .unwrap();
     for _ in 0..3 {
+        black_box(&st).serialize(&mut *w).unwrap();
+
         black_box(OutcomeMeta::default())
             .serialize(&mut *w)
             .unwrap();

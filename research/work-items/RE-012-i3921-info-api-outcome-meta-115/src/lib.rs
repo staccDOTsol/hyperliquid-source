@@ -57,6 +57,66 @@ pub mod wire {
         #[serde(skip_serializing_if = "Scale::is_default")]
         pub deployer_fee_scale: Scale,
     }
+
+    #[derive(Default)]
+    #[repr(C)]
+    pub struct Spec {
+        pub name: String,
+        pub description: String,
+        pub side_specs: [Side; 2],
+        pub quote_token: Token,
+        pub venue: Option<String>,
+        pub outcome: u64,
+        pub deployer_fee_scale: Scale,
+    }
+
+    impl Serialize for Spec {
+        #[inline(never)]
+        fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+            use serde::ser::SerializeStruct;
+            let with_venue = self.venue.is_some();
+            let with_fee = !self.deployer_fee_scale.is_default();
+            let mut row =
+                s.serialize_struct("Spec", 5 + with_venue as usize + with_fee as usize)?;
+            row.serialize_field("outcome", &self.outcome)?;
+            row.serialize_field("name", &self.name)?;
+            row.serialize_field("description", &self.description)?;
+            row.serialize_field("sideSpecs", &self.side_specs)?;
+            row.serialize_field("quoteToken", &self.quote_token)?;
+            if with_venue {
+                row.serialize_field("venue", &self.venue)?;
+            }
+            if with_fee {
+                row.serialize_field("deployerFeeScale", &self.deployer_fee_scale)?;
+            }
+            row.end()
+        }
+    }
+    #[derive(Serialize)]
+    #[serde(rename_all = "camelCase")]
+    #[repr(u64)]
+    pub enum QuestionStatus {
+        Active(u64),
+        Settled(u64),
+    }
+
+    #[derive(Serialize)]
+    pub struct LinkedQuestion {
+        pub question: QuestionStatus,
+        pub name: String,
+        pub description: String,
+    }
+
+    #[derive(Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub struct Settlement {
+        pub spec: Spec,
+        pub settle_fraction: Scale,
+        pub details: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub question: Option<LinkedQuestion>,
+    }
+
     #[derive(Serialize, Default)]
     pub struct Side {
         pub name: String,
@@ -98,7 +158,7 @@ pub mod wire {
     #[derive(Serialize, Default)]
     #[serde(rename_all = "camelCase")]
     // Layout fixture for entry specialization only. Address and sub-deployer
-    // encodings are outside the two outer serializer comparisons.
+    // encodings are outside the outer serializer comparisons.
     pub struct Deployer {
         pub deployer: [u8; 20],
         pub venue: String,
@@ -111,6 +171,36 @@ pub mod wire {
 #[cfg(test)]
 mod tests {
     use super::{wire::*, Scale};
+
+    #[test]
+    fn settlement_question_and_spec() {
+        assert_eq!(size_of::<Spec>(), 160);
+        assert_eq!(size_of::<LinkedQuestion>(), 64);
+        assert_eq!(offset_of!(Settlement, question), 0);
+        assert_eq!(offset_of!(Settlement, spec), 64);
+        assert_eq!(offset_of!(Settlement, details), 224);
+        assert_eq!(offset_of!(Settlement, settle_fraction), 248);
+        let mut row = Settlement {
+            spec: Spec::default(),
+            settle_fraction: Scale(0.5),
+            details: String::new(),
+            question: None,
+        };
+        let empty = serde_json::to_string(&row).unwrap();
+        assert!(empty.starts_with(r#"{"spec":{"outcome":0,"name":""#));
+        assert!(empty.ends_with(r#""details":""}"#));
+        row.question = Some(LinkedQuestion {
+            question: QuestionStatus::Settled(u64::MAX),
+            name: String::new(),
+            description: String::new(),
+        });
+        let full = serde_json::to_string(&row).unwrap();
+        assert!(full.ends_with(r#""question":{"question":{"settled":18446744073709551615},"name":"","description":""}}"#));
+        assert_eq!(
+            serde_json::to_string(&QuestionStatus::Active(0)).unwrap(),
+            r#"{"active":0}"#
+        );
+    }
     use std::mem::{offset_of, size_of};
 
     #[test]
