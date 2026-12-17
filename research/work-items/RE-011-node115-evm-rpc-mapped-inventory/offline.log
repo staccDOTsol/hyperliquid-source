@@ -1,1 +1,5 @@
 PASS: unified=206 FDEs (200,877 B), closure=48, registered=176, bracketed=5, method_xref=11, methods=29, controls=7/7 rejected
+
+Slice B incremental refresh, using node #115 a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301
+$ python3 -B research/work-items/RE-011-node115-evm-rpc-mapped-inventory/verify.py --self-test
+PASS: unified=207 FDEs (201,492 B), closure=48, registered=181, bracketed=5, method_xref=11, methods=29, controls=7/7 rejected

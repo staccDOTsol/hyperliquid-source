@@ -97,11 +97,11 @@ start_va	end_va	size	in_closure	in_registered	in_bracketed_residual	in_method_xr
 0x2a05f60	0x2a06528	1480	0	1	0	1	root	evm-rpc core builder (0x2a05f60)
 0x2a06710	0x2a07039	2345	0	1	0	0	data_pointer	evm-rpc evm_rpc.rs:454 eth_latestBlockNumber lock-scoped handler (0x2a06710)
 0x2a0acc0	0x2a0b327	1639	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_store.rs:465
-0x2a0b330	0x2a0b969	1593	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_store.rs:258
-0x2a0b970	0x2a0bf44	1492	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_store.rs:342
-0x2a0bf50	0x2a0c2ce	894	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_store.rs:488
+0x2a0b330	0x2a0b969	1593	1	1	0	0	data_pointer	evm-rpc evm_store.rs:258 block view poll (0x2a0b330)
+0x2a0b970	0x2a0bf44	1492	1	1	0	0	data_pointer	evm-rpc evm_store.rs:342 block system-transactions future (0x2a0b970)
+0x2a0bf50	0x2a0c2ce	894	1	1	0	0	data_pointer	evm-rpc evm_store.rs:488 block lookup poll (0x2a0bf50)
 0x2a0c2d0	0x2a0c919	1609	1	1	0	0	data_pointer	evm-rpc evm_store.rs:225 block transaction-count future poll (0x2a0c2d0)
-0x2a0c920	0x2a0ced9	1465	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_store.rs:322
+0x2a0c920	0x2a0ced9	1465	1	1	0	0	data_pointer	evm-rpc evm_store.rs:322 transaction by index poll (0x2a0c920)
 0x2a1f3b0	0x2a1fd1d	2413	0	1	0	1	unreached	evm-rpc evm_rpc.rs:454 eth_getStorageAt lock-scoped handler (0x2a1f3b0)
 0x2a1fd20	0x2a21c6d	8013	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_rpc.rs:421,evm_rpc/src/evm_rpc.rs:514,evm_rpc/src/reth_rpc_helpers_copied.rs:145,evm_rpc/src/reth_rpc_helpers_copied.rs:36
 0x2a21c70	0x2a225bd	2381	0	1	0	1	data_pointer	evm-rpc evm_rpc.rs:454 eth_blockNumber lock-scoped handler (0x2a21c70)
@@ -125,6 +125,7 @@ start_va	end_va	size	in_closure	in_registered	in_bracketed_residual	in_method_xr
 0x2a2c200	0x2a2cb6d	2413	0	1	0	1	unreached	evm-rpc evm_rpc.rs:454 eth_getCode lock-scoped handler (0x2a2c200)
 0x2a2cb70	0x2a2f0c7	9559	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_rpc.rs:280,evm_rpc/src/evm_store.rs:113,evm_rpc/src/evm_store.rs:155
 0x2a2f0d0	0x2a2fa1d	2381	0	1	0	1	unreached	evm-rpc evm_rpc.rs:454 eth_gasPrice lock-scoped handler (0x2a2f0d0)
+0x2a353d0	0x2a35637	615	0	1	0	0	unreached	evm-rpc timed permit pool selection (0x2a353d0)
 0x2ac65f0	0x2ac66ab	187	0	1	0	0	unreached	evm-rpc forwarder drop_in_place::<futures_channel::oneshot::Receiver<http::HeaderMap>> (0x174f360) [FDE twin of 0x174f360; every relocation destination equals the canonical one]
 0x2b215d0	0x2b22006	2614	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_rpc.rs:466
 0x2b29f80	0x2b2a966	2534	1	0	0	0	data_pointer	closure: evm_rpc/src/evm_rpc.rs:466
