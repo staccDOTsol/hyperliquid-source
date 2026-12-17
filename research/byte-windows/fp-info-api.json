@@ -11730,6 +11730,114 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-subaccounts-2f02540",
+      "label": "Subaccounts Reply response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49292608,
+      "end": 49292702,
+      "target_body_sha256": "3f989367eb2035a20880af98ae71d029d3365db6661bca9c43332a93249580e9",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 0,
+        "length": 94,
+        "body_sha256": "66647e78304c07af793aad2ab8863561c442f312ef4c044b43ff5428a232b024"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+        "pointer": [
+          "records",
+          0,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-subaccounts-2eeaa80",
+      "label": "Subaccounts Rows response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49195648,
+      "end": 49195975,
+      "target_body_sha256": "7000a3ed677af91110e6b4704ab2e959fca506105365ae26909bd8b501003622",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 94,
+        "length": 327,
+        "body_sha256": "c1282a0ea82f532814fb74ac4d7f6bca4ef6d9ef0a6088e7d0ea7768cb37bd76"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+        "pointer": [
+          "records",
+          1,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-subaccounts-2ee82b0",
+      "label": "Subaccounts Single response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49185456,
+      "end": 49185617,
+      "target_body_sha256": "a0e38834bae33b5d1dad6ef1b3d4be1c608222aed042aa96ad392914815b5f99",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 421,
+        "length": 161,
+        "body_sha256": "2031163b73d3c2756ab6bf2fde5220c9c50e038dcd73d5561dcb270eeb53319b"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+        "pointer": [
+          "records",
+          2,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-subaccounts-2ee9c30",
+      "label": "Subaccounts Spot response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49191984,
+      "end": 49192408,
+      "target_body_sha256": "e500de14d2669977a50575df126f4e3d1ced71b254cb3291807cc15466b9379c",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 582,
+        "length": 424,
+        "body_sha256": "ebf7d8a92c535daaf9289572b07dd6f000b076a088b627b34b0225eab862edbb"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-subaccount-drops-115/records.json",
+        "pointer": [
+          "records",
+          3,
+          "relocations"
+        ]
+      }
     }
   ]
 }
