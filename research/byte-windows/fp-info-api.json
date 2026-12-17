@@ -11487,6 +11487,33 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-outcome-2f162c0",
+      "label": "QuestionStatus JSON response serializer",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49373888,
+      "end": 49374356,
+      "target_body_sha256": "3c4d23e8845c989a9b26e8dd7d55d33ccffccc0b05460dcf0dc1cb86c45a0708",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-question-status-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 0,
+        "length": 468,
+        "body_sha256": "dfefd331c16da5f78eb12fb8cb51c121d48880a9add6ddb0fffaeabb7af8f18d"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-question-status-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-question-status-115/records.json",
+        "pointer": [
+          "records",
+          0,
+          "relocations"
+        ]
+      }
     }
   ]
 }
