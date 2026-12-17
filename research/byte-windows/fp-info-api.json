@@ -11514,6 +11514,60 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-outcome-2f02240",
+      "label": "Settlement optional response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49291840,
+      "end": 49292099,
+      "target_body_sha256": "593ac9b734e43f6c1104cf2b7791a04d3da074246dba9e534cd208e1a2ff146f",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-settlement-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 0,
+        "length": 259,
+        "body_sha256": "89a4cbe376004e0a869facd4943143c772fac1f7d23edec05e2cbe27392d2fc9"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-settlement-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-settlement-drops-115/records.json",
+        "pointer": [
+          "records",
+          0,
+          "relocations"
+        ]
+      }
+    },
+    {
+      "id": "node115-info-api-i3921-outcome-2f02350",
+      "label": "Question optional response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49292112,
+      "end": 49292177,
+      "target_body_sha256": "61e379d5810c1f82bbcb25f65536c5ecda9b6e0ebf8742f817d75728bcbe0ff8",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-settlement-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 259,
+        "length": 65,
+        "body_sha256": "7fcfdced6d4edad3e863282eb145ace7017b176feb65568e3e74f9c5ec67eb99"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-settlement-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-settlement-drops-115/records.json",
+        "pointer": [
+          "records",
+          1,
+          "relocations"
+        ]
+      }
     }
   ]
 }
