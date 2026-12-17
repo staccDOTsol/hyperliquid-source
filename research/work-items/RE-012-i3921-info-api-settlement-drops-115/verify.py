@@ -28,6 +28,8 @@ BUILD = ["rustc", "+1.95.0", "--edition=2021", "-O", "-C", "overflow-checks=yes"
 TYPES = {
     "Settlement": (48, 0x2EF4DA0, 0x2F16720, 0x2F02240),
     "Question": (49, 0x2EF7DF0, 0x2F16880, 0x2F02350),
+    "AuctionReply": (51, 0x2F003B0, 0x2EBA7A0, 0x2F027B0),
+    "SpotMeta": (5, 0x2EF5C90, 0x2F190F0, 0x2F02C50),
 }
 FREE_SLOT = 0x64DF4A0
 TREE = 0x2F0CFC0
@@ -115,6 +117,8 @@ def build(variant=False):
         if variant:
             src = src.replace("repr(u64)", "repr(u32)").replace("BTreeSet<u64>", "Vec<u64>")
             src = src.replace("use std::collections::BTreeSet;", "")
+            src = src.replace("Option<[u8; 4]>", "Option<[u8; 5]>")
+            src = src.replace("remaining: [u8; 58]", "remaining: [u8; 66]")
         (path / "src").mkdir()
         (path / "src/main.rs").write_text(src)
         subprocess.run(BUILD, cwd=path, check=True)
@@ -123,7 +127,10 @@ def build(variant=False):
             table = elf.get_section_by_name(".symtab")
             for sym in table.iter_symbols():
                 for name in TYPES:
-                    if f"drop_in_place$LT$core..option..Option$LT$probe..{name}$GT$$GT$" not in sym.name:
+                    ty = f"probe..{name}"
+                    if name != "SpotMeta":
+                        ty = f"core..option..Option$LT${ty}$GT$"
+                    if f"drop_in_place$LT${ty}$GT$" not in sym.name:
                         continue
                     if not sym["st_size"]:
                         continue
@@ -146,15 +153,23 @@ def compare(name, obj, raw, bindings):
     body = bytes.fromhex(obj["body"])
     require(len(body) == len(raw), "extent")
     mask, relocs = set(), []
-    expected = [FREE_SLOT] * 9 if name == "Settlement" else [FREE_SLOT, FREE_SLOT, TREE]
+    expected = {
+        "Settlement": [FREE_SLOT] * 9,
+        "Question": [FREE_SLOT, FREE_SLOT, TREE],
+        "AuctionReply": [FREE_SLOT] * 2,
+        "SpotMeta": [FREE_SLOT] * 4,
+    }[name]
     for i, (row, target) in enumerate(zip(obj["entries"], expected, strict=True)):
         off, symbol = row["offset"], row["symbol"]
         require(row["addend"] == -4 and row["width"] == 4 and off >= 2
                 and off not in mask and body[off:off+4] == bytes(4), "operand")
         mask.update(range(off, off+4))
         if target == FREE_SLOT:
-            op = b"\xff\x25" if i == 8 else b"\xff\x15"
-            require(row["kind"] == 9 and symbol == "sdallocx" and body[off-2:off] == op,
+            op = b"\xff\x25" if i == len(expected) - 1 else b"\xff\x15"
+            if name == "SpotMeta":
+                # Load the function pointer for each loop, then release the backing store.
+                op = [b"\x4c\x8b\x2d", b"\xff\x15", b"\x48\x8b\x2d", b"\xff\x25"][i]
+            require(row["kind"] == 9 and symbol == "sdallocx" and body[off-len(op):off] == op,
                     "deallocator")
         else:
             require(row["kind"] == 4 and "btree..map..BTreeMap" in symbol
@@ -182,6 +197,15 @@ def verify(objects):
     paired = [r for r in arms if "drop" in r]
     require(len({r["wrapper"] for r in arms}) == 53 and
             len(paired) == len({r["drop"] for r in paired}) == 34, "dispatch drift")
+    # Check the two vector writers and first/loop row calls on these response paths.
+    for site, dest in [(0x2F1913B, 0x2EC8EC0), (0x2F19164, 0x2EC4B50),
+                       (0x2EC8F9C, 0x2F18FA0), (0x2EC8FE6, 0x2F18FA0),
+                       (0x2EC4C2C, 0x2F18C00), (0x2EC4C76, 0x2F18C00),
+                       (0x2F0062A, 0x2EAC810), (0x2EAC854, 0x2EDE2C0),
+                       (0x2EAC8D6, 0x2EDE2C0), (0x2EBA7E1, 0x2F05CC0),
+                       (0x2EBA826, 0x2F05CC0)]:
+        ins = read(elf, ".text", site, 5)
+        require(ins[0] == 0xE8 and resolve(ins, 1, site) == dest and dest in fdes, "row edge")
     records, bindings, bodies = [], {}, b""
     for name, (index, wrapper, serializer, start) in TYPES.items():
         require(arms[index]["wrapper"] == wrapper and arms[index]["drop"] == start, "arm")
@@ -208,7 +232,7 @@ def verify(objects):
                 raise ValueError("missed corruption")
         print(name, hex(start), len(raw), "bytes,", len(row["raw_diff_offsets"]),
               "raw differences,", len(row["relocations"]), "relocations, 0 other differences")
-    print("GOT, tree tail, normal and unwind edges and 14 corruption controls OK")
+    print("GOT, tree tail, normal and unwind edges and 22 corruption controls OK")
     return dict(work_item=HERE.name, component="info-api", target=NODE, sha256=SHA,
                 build=BUILD, objects=objects, bindings=bindings, dispatch=arms, records=records), bodies
 
@@ -224,8 +248,13 @@ def main():
         require(build() == saved["objects"] == build(), "object drift")
         variant = build(variant=True)
         sizes = {n: len(bytes.fromhex(variant[n]["body"])) for n in TYPES}
-        require(sizes == {"Settlement": 260, "Question": 78}, "variant drift")
-        print("Two builds agree. Rejected u32 tag and Vec variants", sizes)
+        require(sizes == {"Settlement": 260, "Question": 78, "SpotMeta": 275, "AuctionReply": 70}, "variant drift")
+        raw = bytes.fromhex(saved["objects"]["SpotMeta"]["body"])
+        wide = bytes.fromhex(variant["SpotMeta"]["body"])
+        require([i for i in range(len(raw)) if raw[i] != wide[i]] == [147, 231],
+                "token stride variant")
+        print("Two builds agree. Rejected u32 tag, Vec, wider state and token variants", sizes)
+        print("Wider token preserves extent but changes stride operands at +147 and +231")
     records, bodies = verify(saved["objects"])
     require(saved == records and bodies == (HERE / "bodies.bin").read_bytes(), "packet drift")
 

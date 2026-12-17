@@ -68,7 +68,53 @@ pub fn settlement() -> unsafe fn(*mut Option<Settlement>) {
 pub fn question() -> unsafe fn(*mut Option<Question>) {
     std::ptr::drop_in_place
 }
+#[repr(C)]
+pub struct Pair {
+    pub name: String,
+    pub tokens: [u64; 2],
+    pub index: u64,
+    pub is_canonical: bool,
+}
+#[repr(C)]
+pub struct Token {
+    pub name: String,
+    pub full_name: Option<String>,
+    pub deployer_label: Option<String>,
+    pub index: u64,
+    pub token_id: [u8; 16],
+    pub fee_share: f64,
+    // Reference-free bytes in the ownership model. No scalar decoding claim.
+    pub remaining: [u8; 58],
+    pub is_canonical: bool,
+    pub sz_decimals: u8,
+    pub wei_decimals: u8,
+}
+pub struct SpotMeta {
+    pub universe: Vec<Pair>,
+    pub tokens: Vec<Token>,
+}
+pub fn spot() -> unsafe fn(*mut SpotMeta) {
+    std::ptr::drop_in_place
+}
+#[repr(C)]
+pub struct Auction {
+    pub current: Option<f64>,
+    pub end: Option<f64>,
+    pub start_time: u64,
+    pub duration: u64,
+    pub start: f64,
+}
+#[repr(C)]
+pub struct AuctionReply {
+    pub states: Vec<Option<[u8; 4]>>,
+    pub auctions: Vec<Auction>,
+}
+pub fn auctions() -> unsafe fn(*mut Option<AuctionReply>) {
+    std::ptr::drop_in_place
+}
 fn main() {
+    std::hint::black_box(auctions());
+    std::hint::black_box(spot());
     std::hint::black_box((settlement(), question()));
 }
 
@@ -94,6 +140,32 @@ mod tests {
         assert_eq!(offset_of!(Question, named), 64);
         assert_eq!(offset_of!(Question, fallback), 56);
     }
+    #[test]
+    fn spot_vectors() {
+        assert_eq!(size_of::<SpotMeta>(), 48);
+        assert_eq!(offset_of!(SpotMeta, tokens), 24);
+        assert_eq!(size_of::<Pair>(), 56);
+        assert_eq!(offset_of!(Pair, index), 40);
+        assert_eq!(offset_of!(Pair, is_canonical), 48);
+        assert_eq!(size_of::<Token>(), 168);
+        assert_eq!(offset_of!(Token, full_name), 24);
+        assert_eq!(offset_of!(Token, deployer_label), 48);
+        assert_eq!(offset_of!(Token, index), 72);
+        assert_eq!(offset_of!(Token, sz_decimals), 163);
+        assert_eq!(offset_of!(Token, wei_decimals), 164);
+    }
+
+    #[test]
+    fn auction_reply_vectors() {
+        assert_eq!(size_of::<Option<AuctionReply>>(), 48);
+        assert_eq!(offset_of!(AuctionReply, auctions), 24);
+        assert_eq!(size_of::<Option<[u8; 4]>>(), 5);
+        assert_eq!(size_of::<Auction>(), 56);
+        assert_eq!(offset_of!(Auction, start_time), 32);
+        assert_eq!(offset_of!(Auction, duration), 40);
+        assert_eq!(offset_of!(Auction, start), 48);
+    }
+
     #[test]
     fn release_paths() {
         for link in [

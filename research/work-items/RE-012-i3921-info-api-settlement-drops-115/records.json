@@ -22,6 +22,40 @@
     "objects"
   ],
   "objects": {
+    "SpotMeta": {
+      "symbol": "_ZN4core3ptr36drop_in_place$LT$probe..SpotMeta$GT$17hd0dde34b368aa6f1E",
+      "body": "55415741564155415453504889fb4c8b77084c8b7f104d85ff74334d8d66084c8b2d00000000eb110f1f8400000000004983c43849ffcf7415498b7424f84885f674ed498b3c2431d241ffd5ebe2488b034885c0740f486bf0384c89f731d2ff15000000004c8b73204c8b7b284d85ff746949bc00000000000000804d8d6e38488b2d00000000eb130f1f80000000004981c5a800000049ffcf743f498b75c84885f67408498b7dd031d2ffd5498b75e04c39e6740d4885f67408498b7de831d2ffd5498b75f84c39e674c44885f674bf498b7d0031d2ffd5ebb5488b43184885c074204869f0a80000004c89f731d24883c4085b415c415d415e415f5dff25000000004883c4085b415c415d415e415f5dc3",
+      "entries": [
+        {
+          "offset": 34,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 97,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 131,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 256,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        }
+      ]
+    },
     "Question": {
       "symbol": "_ZN4core3ptr64drop_in_place$LT$core..option..Option$LT$probe..Question$GT$$GT$17haba65918ef5b7660E",
       "body": "53488b374889f048f7d871025bc34889fb730c488b7b0831d2ff1500000000488b73184885f6740c488b7b2031d2ff15000000004883c3404889df5be900000000",
@@ -111,6 +145,26 @@
         },
         {
           "offset": 247,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        }
+      ]
+    },
+    "AuctionReply": {
+      "symbol": "_ZN4core3ptr68drop_in_place$LT$core..option..Option$LT$probe..AuctionReply$GT$$GT$17ha70386a1eeeb5604E",
+      "body": "53488b0f4889c848f7d870357319488b4708488d34894889fb4889c731d2ff15000000004889df488b47184885c07411488b7f20486bf03831d25bff25000000005bc3",
+      "entries": [
+        {
+          "offset": 32,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        },
+        {
+          "offset": 61,
           "width": 4,
           "kind": 9,
           "addend": -4,
@@ -775,6 +829,98 @@
       "fde": 14304260,
       "serializer": 49375360,
       "serializer_call": 49250320
+    },
+    {
+      "name": "AuctionReply",
+      "start": 49293232,
+      "end": 49293299,
+      "target_sha256": "b6257206fd9a1a0a4a14538811468d5efa7db7e4e03bf6df91dba2972539ec10",
+      "source_body_sha256": "da196e7a4fc1faed4c00bf14ea209f97dc37f3accb0f457d0168a147b3598dfc",
+      "raw_diff_offsets": [
+        32,
+        33,
+        34,
+        35,
+        61,
+        62,
+        63,
+        64
+      ],
+      "non_reloc_diffs": 0,
+      "relocations": [
+        {
+          "offset": 32,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 61,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        }
+      ],
+      "source_offset": 324,
+      "fde": 14304352,
+      "serializer": 48998304,
+      "serializer_call": 49284708
+    },
+    {
+      "name": "SpotMeta",
+      "start": 49294416,
+      "end": 49294691,
+      "target_sha256": "24570bed4b691c7bd1edfe31b2d51c3df16989bce8518b8cde72331a3b25fa09",
+      "source_body_sha256": "bfe241794290bbf49405ae33fa5b9949c2e333e619b2588309b0a7f81e753d04",
+      "raw_diff_offsets": [
+        34,
+        35,
+        36,
+        37,
+        97,
+        98,
+        99,
+        100,
+        131,
+        132,
+        133,
+        134,
+        256,
+        257,
+        258,
+        259
+      ],
+      "non_reloc_diffs": 0,
+      "relocations": [
+        {
+          "offset": 34,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 97,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 131,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        },
+        {
+          "offset": 256,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        }
+      ],
+      "source_offset": 391,
+      "fde": 14304512,
+      "serializer": 49385712,
+      "serializer_call": 49241313
     }
   ]
 }
