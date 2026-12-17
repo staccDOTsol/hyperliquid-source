@@ -1,0 +1,132 @@
+{
+  "work_item": "RE-012-i3921-info-api-collection-drops-115",
+  "component": "info-api",
+  "target": "artifacts/node/115/hl-node",
+  "sha256": "a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301",
+  "build": [
+    "rustc",
+    "+1.95.0",
+    "--edition=2021",
+    "-O",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "codegen-units=16",
+    "-C",
+    "lto=thin",
+    "--emit=obj",
+    "--crate-name",
+    "probe",
+    "src/main.rs",
+    "--out-dir",
+    "objects"
+  ],
+  "objects": {
+    "Health": {
+      "symbol": "_ZN4core3ptr34drop_in_place$LT$probe..Health$GT$17he3fdc0f69b7848fdE",
+      "body": "488b47104889c148f7d971094883c718e9000000007310488b7f18486bf03831d2ff2500000000c3",
+      "entries": [
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": 4,
+          "addend": -4,
+          "symbol": "_ZN99_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hebd31c2838e82bdaE"
+        },
+        {
+          "offset": 35,
+          "width": 4,
+          "kind": 9,
+          "addend": -4,
+          "symbol": "sdallocx"
+        }
+      ]
+    }
+  },
+  "bindings": {
+    "_ZN99_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hebd31c2838e82bdaE": 49340816,
+    "sdallocx": 105772192
+  },
+  "edges": [
+    [
+      49238400,
+      81,
+      49347984
+    ],
+    [
+      49347984,
+      76,
+      49019056
+    ],
+    [
+      49019056,
+      356,
+      48948240
+    ],
+    [
+      48948240,
+      1398,
+      49346880
+    ],
+    [
+      49346880,
+      75,
+      49016688
+    ],
+    [
+      49346880,
+      116,
+      49016688
+    ],
+    [
+      49016688,
+      181,
+      49347696
+    ]
+  ],
+  "records": [
+    {
+      "name": "Health",
+      "start": 49294144,
+      "end": 49294184,
+      "target_sha256": "9fd80cc05727c9d177990a62abf35ff52bb5be4bb189a98ab3adb03200a454c7",
+      "source_body_sha256": "16aa8501d413b7d64b73a12971992a767f477a2549a09bc95f52050b7a6902d1",
+      "raw_diff_offsets": [
+        17,
+        18,
+        35,
+        36,
+        37,
+        38
+      ],
+      "non_reloc_diffs": 0,
+      "relocations": [
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": 4,
+          "addend": -4
+        },
+        {
+          "offset": 35,
+          "width": 4,
+          "kind": 9,
+          "addend": -4
+        }
+      ],
+      "source_offset": 0,
+      "fde": 14304492,
+      "arm": {
+        "index": 39,
+        "arm": 49288091,
+        "call": 49288139,
+        "wrapper": 49238400,
+        "normal": 49288147,
+        "drop": 49294144,
+        "landing": 49288726,
+        "unwind": 49288732,
+        "length": 40
+      }
+    }
+  ]
+}

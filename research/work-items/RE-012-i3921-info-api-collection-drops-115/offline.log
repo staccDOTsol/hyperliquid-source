@@ -1,0 +1,26 @@
+research/work-items/RE-012-i3921-info-api-collection-drops-115
+Linux x86_64
+rustc 1.95.0 (59807616e 2026-04-14)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: x86_64-unknown-linux-gnu
+release: 1.95.0
+LLVM version: 22.1.2
+3.12.3 pyelftools 0.33 Capstone 5.0.7
+CARGO_TARGET_DIR=work/slicec/tests cargo +1.95.0 test --offline --locked --manifest-path research/work-items/RE-012-i3921-info-api-collection-drops-115/Cargo.toml
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests src/main.rs (work/slicec/tests/debug/deps/info_collection_drops-59b59a4c12c87458)
+
+running 2 tests
+test tests::response_layout ... ok
+test tests::both_collections ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+python3 research/work-items/RE-012-i3921-info-api-collection-drops-115/verify.py --rebuild
+RE-012-i3921-info-api-collection-drops-115 artifacts/node/115/hl-node a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301
+rustc +1.95.0 --edition=2021 -O -C overflow-checks=yes -C codegen-units=16 -C lto=thin --emit=obj --crate-name probe src/main.rs --out-dir objects
+Health two builds agree, changed layout rejected at offsets [30]
+55 slots, 53 wrappers, 34 paired direct drops, 6973 bytes
+Health 0x2f02b40 40 bytes, 6 raw differences, 2 relocations, 0 other differences instruction and all operand corruptions rejected

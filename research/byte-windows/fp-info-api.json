@@ -11622,6 +11622,33 @@
           "relocations"
         ]
       }
+    },
+    {
+      "id": "node115-info-api-i3921-collection-2f02b40",
+      "label": "Health response destructor",
+      "component": "info-api",
+      "target": "node115",
+      "start": 49294144,
+      "end": 49294184,
+      "target_body_sha256": "9fd80cc05727c9d177990a62abf35ff52bb5be4bb189a98ab3adb03200a454c7",
+      "source": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/bodies.bin",
+        "encoding": "binary",
+        "offset": 0,
+        "length": 40,
+        "body_sha256": "16aa8501d413b7d64b73a12971992a767f477a2549a09bc95f52050b7a6902d1"
+      },
+      "source_kind": "first-party clean-room rebuild",
+      "boundary_basis": "Complete #115 .text FDE and complete rustc 1.95.0 function section",
+      "evidence": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+      "relocations": {
+        "path": "research/work-items/RE-012-i3921-info-api-collection-drops-115/records.json",
+        "pointer": [
+          "records",
+          0,
+          "relocations"
+        ]
+      }
     }
   ]
 }
