@@ -924,7 +924,11 @@ impl InfoApiServer {
             },
             InfoRequestKind::MarginTable => {
                 let dex = extract_top_level_string_field(body, "dex").unwrap_or_default();
-                let id = extract_top_level_u64_field(body, "id").unwrap_or(0) as u32;
+                let Some(id) = extract_top_level_u64_field(body, "id")
+                    .and_then(|value| u32::try_from(value).ok())
+                else {
+                    return invalid_numeric_request();
+                };
                 let table = self
                     .snapshot
                     .margin_tables
@@ -966,11 +970,13 @@ impl InfoApiServer {
                 }
             }
             InfoRequestKind::BorrowLendReserveState => {
-                let token = extract_top_level_u64_field(body, "token").unwrap_or(0) as u32;
+                let Some(token) = extract_top_level_u64_field(body, "token") else {
+                    return invalid_numeric_request();
+                };
                 InfoHttpResponse {
                     status: HTTP_STATUS_OK,
                     body: borrow_lend_reserve_state_json(
-                        self.snapshot.borrow_lend_reserve_states.get(&token),
+                        lookup_numeric(&self.snapshot.borrow_lend_reserve_states, token),
                     ),
                 }
             }
@@ -1009,10 +1015,12 @@ impl InfoApiServer {
                 ),
             },
             InfoRequestKind::TokenAnnotation => {
-                let token = extract_top_level_u64_field(body, "token").unwrap_or(0) as u32;
+                let Some(token) = extract_top_level_u64_field(body, "token") else {
+                    return invalid_numeric_request();
+                };
                 InfoHttpResponse {
                     status: HTTP_STATUS_OK,
-                    body: annotation_opt_json(self.snapshot.token_annotations.get(&token)),
+                    body: annotation_opt_json(lookup_numeric(&self.snapshot.token_annotations, token)),
                 }
             }
             InfoRequestKind::TokenConciseAnnotations => InfoHttpResponse {
@@ -1025,17 +1033,21 @@ impl InfoApiServer {
                 ),
             },
             InfoRequestKind::SettledOutcome => {
-                let outcome = extract_top_level_u64_field(body, "outcome").unwrap_or(0) as u32;
+                let Some(outcome) = extract_top_level_u64_field(body, "outcome") else {
+                    return invalid_numeric_request();
+                };
                 InfoHttpResponse {
                     status: HTTP_STATUS_OK,
-                    body: settled_outcome_json(self.snapshot.settled_outcomes.get(&outcome)),
+                    body: settled_outcome_json(lookup_numeric(&self.snapshot.settled_outcomes, outcome)),
                 }
             }
             InfoRequestKind::SettledQuestion => {
-                let question = extract_top_level_u64_field(body, "question").unwrap_or(0) as u32;
+                let Some(question) = extract_top_level_u64_field(body, "question") else {
+                    return invalid_numeric_request();
+                };
                 InfoHttpResponse {
                     status: HTTP_STATUS_OK,
-                    body: settled_question_json(self.snapshot.settled_questions.get(&question)),
+                    body: settled_question_json(lookup_numeric(&self.snapshot.settled_questions, question)),
                 }
             }
             InfoRequestKind::GossipPriorityAuctionStatus => InfoHttpResponse {
@@ -1047,11 +1059,10 @@ impl InfoApiServer {
                 body: outcome_templates_json(&self.snapshot.outcome_templates),
             },
             InfoRequestKind::Aqav2InterestHistory => {
-                let token = extract_top_level_u64_field(body, "token").unwrap_or(0) as u32;
-                let rows = self
-                    .snapshot
-                    .aqav2_interest_history
-                    .get(&token)
+                let Some(token) = extract_top_level_u64_field(body, "token") else {
+                    return invalid_numeric_request();
+                };
+                let rows = lookup_numeric(&self.snapshot.aqav2_interest_history, token)
                     .map(Vec::as_slice);
                 InfoHttpResponse {
                     status: HTTP_STATUS_OK,
@@ -1078,35 +1089,39 @@ impl InfoApiServer {
     }
 
     fn format_perp_meta_json(&self) -> String {
-        let mut out = String::from(r#"{"universe":["#);
-        for (i, a) in self.snapshot.perp_universe.iter().enumerate() {
-            if i != 0 {
-                out.push(',');
-            }
-            let _ = write!(
-                out,
-                r#"{{"szDecimals":{},"name":{},"maxLeverage":{},"marginTableId":{}"#,
-                a.sz_decimals,
-                json_quote(&a.name),
-                a.max_leverage,
-                a.margin_table_id
-            );
-            // #115 0x2f187bb..0x2f18821 skips each false flag independently.
-            if a.only_isolated {
-                out.push_str(r#","onlyIsolated":true"#);
-            }
-            if a.is_delisted {
-                out.push_str(r#","isDelisted":true"#);
-            }
-            out.push('}');
+        perp_meta_json(
+            &self.snapshot.perp_universe,
+            self.snapshot.perp_collateral_token,
+        )
+    }
+}
+
+/// Serialize `meta` when its custom margin-table map is empty.
+pub fn perp_meta_json(universe: &[PerpMetaEntry], collateral_token: u64) -> String {
+    let mut out = String::from(r#"{"universe":["#);
+    for (i, a) in universe.iter().enumerate() {
+        if i != 0 {
+            out.push(',');
         }
         let _ = write!(
             out,
-            r#"],"collateralToken":{}}}"#,
-            self.snapshot.perp_collateral_token
+            r#"{{"szDecimals":{},"name":{},"maxLeverage":{},"marginTableId":{}"#,
+            a.sz_decimals,
+            json_quote(&a.name),
+            a.max_leverage,
+            a.margin_table_id
         );
-        out
+        // #115 0x2f187bb..0x2f18821 skips each false flag independently.
+        if a.only_isolated {
+            out.push_str(r#","onlyIsolated":true"#);
+        }
+        if a.is_delisted {
+            out.push_str(r#","isDelisted":true"#);
+        }
+        out.push('}');
     }
+    let _ = write!(out, r#"],"collateralToken":{}}}"#, collateral_token);
+    out
 }
 
 fn format_parse_error(body: &[u8], err: &RequestParseError) -> String {
@@ -1200,10 +1215,31 @@ pub fn extract_top_level_u64_field(body: &[u8], target_key: &str) -> Option<u64>
         .iter()
         .position(|b| !b.is_ascii_digit())
         .unwrap_or(value.len());
-    if end == 0 {
+    if end == 0 || (end > 1 && value[0] == b'0') {
         return None;
     }
+    // The digits must be the whole JSON number: a fraction, exponent or
+    // trailing junk (`1.5`, `1e3`, `12abc`) is not a u64 field, and
+    // returning the digit prefix silently queries token/id 1 or 12.
+    match value.get(end) {
+        None | Some(b',' | b'}' | b']' | b' ' | b'\t' | b'\n' | b'\r') => {}
+        Some(_) => return None,
+    }
     std::str::from_utf8(&value[..end]).ok()?.parse().ok()
+}
+
+// The five u64 request fields retain their high bits. Our snapshot only
+// indexes u32 keys, so a wider request cannot select any local entry.
+fn lookup_numeric<T>(map: &BTreeMap<u32, T>, id: u64) -> Option<&T> {
+    map.get(&u32::try_from(id).ok()?)
+}
+
+// #115, 0x2f07444. These six variants all require the numeric field.
+fn invalid_numeric_request() -> InfoHttpResponse {
+    InfoHttpResponse {
+        status: 422,
+        body: "Failed to deserialize the JSON body into the target type".to_string(),
+    }
 }
 
 fn top_level_value<'a>(body: &'a [u8], target_key: &str) -> Option<&'a [u8]> {

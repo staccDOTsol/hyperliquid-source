@@ -398,6 +398,51 @@ def archived_decoder_repeats(snapshot, mine, registered, pins):
     return repeats
 
 
+# These exports supply no new compiler bytes. A revised file must be reviewed
+# again before its records can be distinguished from competing comparisons.
+OWNERS = 'research/work-items/RE-002-node115-library-owner-corrections/corrections.json'
+RPC = 'research/work-items/RE-011-i3922-evm-rpc-ownership-hash-error-data/observations.json'
+ANCHOR_SUBSET = 'research/work-items/RE-001-i11362-w12n17-signed-dispatch/anchor-subset.json'
+METADATA = {
+    ANCHOR_SUBSET: '22cbab1cf2b6456f7e777a871bcde41cb1d850dbbbc3f8f8c1d6bea6db81b6e2',
+    OWNERS: '2a14b0d92ef4b5ae72c56ed46c67253a73266bf13a1e10dbbbf20e02e7a7ddb1',
+    RPC: '308835d837696bd43289528be7be151b21fe7cd7f12340cb68aa01a4bc588b1f',
+}
+
+
+def metadata_extents(path, data, mine, registered):
+    """Recognize Wave 18's existing owners, dispatch references and one native listing."""
+    if path not in METADATA or sha(data) != METADATA[path]:
+        return set()
+    doc = json.loads(data)
+    result = set()
+    if path == ANCHOR_SUBSET:
+        # The signed-dispatch audit quotes three complete registry rows.
+        # All fields, including both source pointers, must still be identical.
+        for row in doc:
+            key = (row['start'], row['end'])
+            own = mine.get(key)
+            if (own and row == registered.get(key) and row['target'] == 'node115'
+                    and row['id'] == own['id']
+                    and row['source']['body_sha256'] == own['source_body_sha256']):
+                result.add(key)
+        return result
+    for row in doc if path == OWNERS else doc['windows']:
+        key = (row['start'], row['end']) if path == OWNERS else (int(row['start'], 16), int(row['end'], 16))
+        own, live = mine.get(key), registered.get(key)
+        if not own or not live or own['id'] != live['id'] or live.get('target') != 'node115':
+            continue
+        if path == OWNERS:
+            if (row['id'] == own['id'] and row['old_dependency'] == own['dependency']
+                    and row['dependency'] == live.get('dependency')):
+                result.add(key)
+        elif doc['target'] == TARGET_SHA256 and row.keys() == {'start', 'end', 'instructions'}:
+            body = b''.join(bytes.fromhex(line.split()[1]) for line in row['instructions'])
+            if len(body) == key[1] - key[0] and sha(body) == live['target_body_sha256']:
+                result.add(key)
+    return result
+
+
 def load_occupied_intervals():
     intervals = []
     bw = load_registry(ROOT)
@@ -420,7 +465,7 @@ def load_occupied_intervals():
         if p.parent.name == own_dir_name or p.name == 'licenses.json':
             continue
         try:
-            data = p.read_bytes() if p == ROOT / DECODER_AUDIT else p.read_text()
+            data = p.read_bytes()
             d = json.loads(data)
         except Exception:
             continue
@@ -436,6 +481,7 @@ def load_occupied_intervals():
             continue
         archived = (archived_decoder_repeats(data, mine, registered, bw['evidence_sha256'])
                     if p == ROOT / DECODER_AUDIT else set())
+        metadata = metadata_extents(str(p.relative_to(ROOT)), data, mine, registered)
         for w in rows:
             if is_target_disassembly(w):
                 continue
@@ -448,6 +494,8 @@ def load_occupied_intervals():
             if isinstance(e, str):
                 e = int(e, 16) if e.startswith('0x') else int(e)
             if isinstance(s, int) and isinstance(e, int) and e > s:
+                if (s, e) in metadata:
+                    continue
                 if (p, w.get('id'), s, e, w.get('sha256')) in placements:
                     continue
                 if repeats_own_window(w, mine.get((s, e)), registered.get((s, e))):
