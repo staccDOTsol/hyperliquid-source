@@ -1,0 +1,138 @@
+{
+  "schema": "cairn-hyperliquid-re004-cases-v1",
+  "work_item": "RE-004-node115-signed-quantity-division-rounding-boundary",
+  "task": "RE-004",
+  "target": {
+    "platform": "linux-x86-64",
+    "release": 115,
+    "sha256": "a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301",
+    "size": 105896032
+  },
+  "status": "frozen-not-run",
+  "width": "pending-phase1",
+  "rounding_mode": "pending-phase1",
+  "no_production_keys": true,
+  "production_keys_used": false,
+  "cases": [
+    {
+      "id": "qtydiv.exact_positive",
+      "category": "division",
+      "purpose": "positive exact division with zero remainder verifies quotient width",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.exact_negative",
+      "category": "sign",
+      "purpose": "negative exact division and sign propagation",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.positive_half_remainder",
+      "category": "rounding",
+      "purpose": "positive exact half remainder tie policy",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.negative_half_remainder",
+      "category": "rounding",
+      "purpose": "negative exact half remainder tie direction",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.half_even_tie_probe",
+      "category": "rounding",
+      "purpose": "distinguish half-to-even from half-away-from-zero at alternating parities",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.truncate_negative_nonzero_remainder",
+      "category": "sign",
+      "purpose": "negative non-tie remainder under truncation-toward-zero",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.floor_negative_nonzero_remainder",
+      "category": "rounding",
+      "purpose": "negative non-tie remainder under floor-toward-negative-infinity",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.ceil_negative_nonzero_remainder",
+      "category": "rounding",
+      "purpose": "negative non-tie remainder under ceil-toward-positive-infinity",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.remainder_sign_pair",
+      "category": "division",
+      "purpose": "sign of emitted remainder for negative dividend or negative divisor",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.width_min_i64_abs",
+      "category": "width",
+      "purpose": "minimum signed operand magnitude and negation/absolute-value boundary",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.overflow_min_div_minus_one",
+      "category": "overflow",
+      "purpose": "minimum signed divided by minus one quotient overflow branch",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.scale_product_overflow",
+      "category": "scale",
+      "purpose": "scaled numerator/product overflow before division and precedence",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.zero_divisor",
+      "category": "zero",
+      "purpose": "zero divisor error branch and error variant",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.zero_dividend_negative_divisor",
+      "category": "sign",
+      "purpose": "zero dividend with negative divisor canonicalizes zero sign and remainder",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    },
+    {
+      "id": "qtydiv.scale_remainder_precedence",
+      "category": "boundary",
+      "purpose": "scale truncation versus final rounding and error precedence boundary",
+      "width": "pending-phase1",
+      "rounding_mode": "pending-phase1",
+      "expected": "not-run"
+    }
+  ]
+}

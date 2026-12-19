@@ -1,0 +1,62 @@
+# RE-004 node #115 signed-quantity division rounding boundary packet - local checks
+timestamp_utc: 2026-12-19T08:36:00Z
+host: Darwin arm64 (macOS 26.4.1)
+python: Python 3.14.5
+work_item: RE-004-node115-signed-quantity-division-rounding-boundary
+target_sha256: a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301
+target_size: 105896032
+
+$ git rev-parse HEAD
+ca5e6db9e04b2a9dedc773cb4b87d941d022ccf4
+$ git branch --show-current
+re004-node115-signed-quantity-division-rounding-boundary-packet
+
+$ sha256sum AGENTS.md CONTRIBUTING.md docs/SCOPE.md docs/TASKS.md docs/COMPONENTS.md docs/PROGRESS.md research/STATUS.md
+de84e14d93261f83aa299cca044f19565c93d63290d8e59a5e0841b4185a3a98  AGENTS.md
+a2f6e84feac9713b0dc251624ddc14b1b44e7ad733f182b15a00f864600057f3  CONTRIBUTING.md
+840fef2ae171e9a6bc2f7892b5659a9f663e89d0cf2ef37f3fe73bc6af98aea7  docs/SCOPE.md
+be59f71108672f65aa347cde555ba3056b92216f4a733de81d9a8d231d003ec6  docs/TASKS.md
+5131338be353eb2746b17f490d8dee84dbfd690711d3ea72d9ead0ef6a29353d  docs/COMPONENTS.md
+f26a6c6a56d51d469483a008ff1ae0e991a57f2e27c5936f3cb1f938dbd207d4  docs/PROGRESS.md
+01bf54323d04da025493e7c4bddc5b84643cc6f4da03dc91076f139d65f17673  research/STATUS.md
+
+$ wc -c artifacts/node/115/hl-node
+     134 artifacts/node/115/hl-node
+$ cat artifacts/node/115/hl-node
+version https://git-lfs.github.com/spec/v1
+oid sha256:a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301
+size 105896032
+$ sha256sum artifacts/node/115/hl-node provenance/artifacts.json
+ee8e8dce60b77e09c651ad07f5498816d2c2c8cfe9bd88e920f62594c2489f0e  artifacts/node/115/hl-node
+db95f74aaa8ceb6a1c36d3073d8a3e8073f2cfc9dfb445a4ffb2449e68da4309  provenance/artifacts.json
+
+$ (cd research/work-items/RE-004-node115-signed-quantity-division-rounding-boundary && sha256sum -c MANIFEST.sha256)
+README.md: OK
+cases.json: OK
+census.json: OK
+checks.txt: OK
+plan.json: OK
+records.json: OK
+verify_packet.py: OK
+
+$ python3 research/work-items/RE-004-node115-signed-quantity-division-rounding-boundary/verify_packet.py --packet-dir research/work-items/RE-004-node115-signed-quantity-division-rounding-boundary --repo .
+{
+  "failures": [],
+  "manifest_entries": 7,
+  "ok": true,
+  "packet_dir": "/private/tmp/i092-re004-work/research/work-items/RE-004-node115-signed-quantity-division-rounding-boundary",
+  "repo_census_checked": true
+}
+
+$ python3 -m unittest discover -s tests -p 'test_re004_signed_quantity_rounding_packet_115.py' -v
+test_case_mutation_rejected (test_re004_signed_quantity_rounding_packet_115.PacketTests.test_case_mutation_rejected) ... ok
+test_census_mutation_rejected (test_re004_signed_quantity_rounding_packet_115.PacketTests.test_census_mutation_rejected) ... ok
+test_claimed_boundaries_and_frozen_cases (test_re004_signed_quantity_rounding_packet_115.PacketTests.test_claimed_boundaries_and_frozen_cases) ... ok
+test_executable_payload_rejected (test_re004_signed_quantity_rounding_packet_115.PacketTests.test_executable_payload_rejected) ... ok
+test_manifest_mutation_rejected (test_re004_signed_quantity_rounding_packet_115.PacketTests.test_manifest_mutation_rejected) ... ok
+test_packet_verifies_with_pinned_repo_census (test_re004_signed_quantity_rounding_packet_115.PacketTests.test_packet_verifies_with_pinned_repo_census) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 21.210s
+
+OK

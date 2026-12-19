@@ -1,0 +1,121 @@
+{
+  "schema": "cairn-hyperliquid-re004-records-v1",
+  "work_item": "RE-004-node115-signed-quantity-division-rounding-boundary",
+  "task": "RE-004",
+  "target": {
+    "platform": "linux-x86-64",
+    "release": 115,
+    "sha256": "a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301",
+    "size": 105896032
+  },
+  "base_commit": "ca5e6db9e04b2a9dedc773cb4b87d941d022ccf4",
+  "status": "phase0_and_offline_verification_complete_target_phases_not_run",
+  "target_executed": false,
+  "target_bytes_read": false,
+  "network_used": false,
+  "signing_or_chain_action": false,
+  "production_keys_used": false,
+  "issue_pr_comment_review_merge_deploy": false,
+  "artifact_availability": {
+    "status": "blocked",
+    "path": "artifacts/node/115/hl-node",
+    "observed_size": 134,
+    "observed_sha256": "ee8e8dce60b77e09c651ad07f5498816d2c2c8cfe9bd88e920f62594c2489f0e",
+    "is_lfs_pointer": true,
+    "declared_oid_sha256": "a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301",
+    "declared_size": 105896032,
+    "target_bytes_present": false,
+    "provenance_artifacts_json": "present; authenticates declared target hash/size only, does not hydrate bytes",
+    "note": "Checkout contains only the 134-byte Git LFS pointer; no hydrated authenticated target bytes were read or substituted."
+  },
+  "checks": {
+    "offline_packet_verifier": {
+      "command": "python3 research/work-items/RE-004-node115-signed-quantity-division-rounding-boundary/verify_packet.py --packet-dir research/work-items/RE-004-node115-signed-quantity-division-rounding-boundary --repo .",
+      "result": "pass",
+      "checks": [
+        "manifest file set and SHA-256 digests",
+        "target identity and work-item consistency",
+        "all target/network/action boundaries remain not-run/none/false",
+        "no production keys and all 15 frozen cases remain not-run/pending-phase1",
+        "no NUL bytes or ELF magic in packet files",
+        "census.json reproduced exactly from pinned local docs"
+      ]
+    },
+    "unittest": {
+      "command": "python3 -m unittest discover -s tests -p 'test_re004_signed_quantity_rounding_packet_115.py' -v",
+      "result": "6 tests pass",
+      "tests": [
+        "packet verifies with pinned repo census",
+        "claimed boundaries and frozen cases remain not-run/no-key/blocked",
+        "one-byte README manifest mutation rejected",
+        "census row_count mutation rejected despite manifest refresh",
+        "case expected-result mutation rejected despite manifest refresh",
+        "appended ELF magic rejected despite manifest refresh"
+      ]
+    },
+    "repo_make_targets": {
+      "status": "not-run",
+      "reason": "Partial snapshot omits tools/ scripts referenced by Makefile; standalone verifier used."
+    }
+  },
+  "census_summary": {
+    "re004_progress_rows": 680,
+    "re004_unique_work_item_ids": 188,
+    "assets_component_implementation_paths": 23,
+    "assets_component_observed_diagnostic_paths": 8,
+    "round_rows": 1,
+    "rounding_rows": 0,
+    "divide_rows": 0,
+    "division_rows": 0,
+    "quotient_rows": 1,
+    "remainder_rows": 1,
+    "width_rows": 0,
+    "overflow_rows": 3,
+    "signed_rows": 14,
+    "fixed_rows": 0,
+    "i128_rows": 0,
+    "truncated_rows": 0,
+    "boundary_rows": 0,
+    "qty_rows": 70,
+    "qtys_rows": 33,
+    "frozen_case_count": 15,
+    "decimal_rows": 13,
+    "error_rows": 48,
+    "i64_rows": 29,
+    "scale_rows": 51,
+    "u64_rows": 28,
+    "gap_token_work_item_ids": {
+      "remainder": [
+        "RE-004-node115-spot-lot-remainder"
+      ]
+    }
+  },
+  "not_run": [
+    "captured target static byte inspection (Git LFS pointer only; target bytes not hydrated)",
+    "captured target execution (target unavailable and no execution approval)",
+    "Phase 1 signed-quantity division rounding/width/overflow boundary pin",
+    "Phase 2 minimal independent no-key model and frozen offline case expected results",
+    "live network, production keys, signing, chain action, money movement",
+    "GitHub issue/PR comment/review, self-approval, merge, deployment"
+  ],
+  "authorization_required_before_next_phase": [
+    "authenticated target artifact materialization matching pinned SHA-256 and size",
+    "explicit approval for any captured target execution with exact question, hashes, fixtures, isolation and limits",
+    "static analysis provider/tool versions and options recorded for Phase 1"
+  ],
+  "provider_model_client": {
+    "provider": "divebar",
+    "model": "deepseek-flash",
+    "client": "pi coding agent"
+  },
+  "overlap_audit": {
+    "work_item_path_unique_on_upstream": true,
+    "re003_re005_re006_re008_overlap": false,
+    "current_upstream_adjacent_re004_packets_distinct": [
+      "RE-004-quantity-signed-split-115",
+      "RE-004-signed-bound-kernel-115",
+      "RE-004-node115-spot-lot-remainder"
+    ],
+    "note": "Overlap checked against current upstream/main tree and open PR list at shipment; no duplicate path or signed fixed-point division rounding boundary packet found."
+  }
+}

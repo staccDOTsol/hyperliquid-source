@@ -1,0 +1,444 @@
+{
+  "components_assets": {
+    "end_line": 136,
+    "first_task": "Start with bounded arithmetic helpers: recover width, rounding, scale and overflow branches.",
+    "implementation_paths": [
+      "src/node115-quantity-preparation",
+      "src/node115-price-core",
+      "src/node115-signed-bound-kernel",
+      "src/node115-spot-decimal",
+      "src/node115-perp-tier-selector",
+      "src/node115-mixed-tuple-threshold",
+      "src/node115-decimal96-conversion",
+      "src/node115-decimal96-normalize",
+      "src/node115-f64-decimal",
+      "src/node115-five-significant-digits",
+      "src/node115-order-band-gates",
+      "src/node115-quantity-change",
+      "src/node115-ring-span",
+      "src/node115-spot-price-band",
+      "src/node115-spot-scalar-conversions",
+      "src/node115-sub256-borrow",
+      "src/node115-u256-decimal-scale",
+      "src/node115-assets",
+      "src/node115-quantity-preparation-adapter",
+      "src/node115-quantity-notification",
+      "src/node115-quantity-source",
+      "src/node115-assets-token-genesis-ser",
+      "src/node115-assets-l1map-key-chain"
+    ],
+    "implementation_paths_count": 23,
+    "observed_diagnostic_paths": 8,
+    "section_sha256": "676556d5a72a8e17c2c66eb8747bf2e909c7c507f5412c58509bee04d793db87",
+    "start_line": 127
+  },
+  "files_containing_target_sha256": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "docs/SCOPE.md"
+  ],
+  "progress_re004": {
+    "gap_token_work_item_ids": {
+      "boundary": [],
+      "divide": [],
+      "division": [],
+      "fixed": [],
+      "i128": [],
+      "overflow": [],
+      "quotient": [],
+      "remainder": [
+        "RE-004-node115-spot-lot-remainder"
+      ],
+      "rounding": [],
+      "truncated": [],
+      "width": []
+    },
+    "keyword_line_counts": {
+      "boundary": 0,
+      "decimal": 13,
+      "divide": 0,
+      "division": 0,
+      "error": 48,
+      "fixed": 0,
+      "i128": 0,
+      "i64": 29,
+      "minimal": 0,
+      "overflow": 3,
+      "qty": 70,
+      "qtys": 33,
+      "quotient": 1,
+      "remainder": 1,
+      "round": 1,
+      "rounding": 0,
+      "scale": 51,
+      "signed": 14,
+      "truncated": 0,
+      "u64": 28,
+      "width": 0
+    },
+    "row_count": 680,
+    "selected_existing_anchors": {
+      "RE-004-i3908-qtys-finite-clamp-scale": {
+        "row_count": 6,
+        "rows": [
+          {
+            "line": 106630,
+            "line_sha256": "f8d7fb063ded25d6d256b4304c27c657b1b3102a6bf06fc4925823a1c7375873",
+            "text": "| [qtys: scale an unsigned i64 quantity by f64 (sign check at l1/src/qtys/mod.rs:847:1; product limited to [-2^63, 2^63], non-finite gives 0, result at least 0; names inferred)](../research/work-items/RE-004-i3908-qtys-finite-clamp-scale/README.md) | `0x46a6aa0..0x46a6b4a` | first-party clean-room rebuild | 138/170 (81.18%) |"
+          },
+          {
+            "line": 106653,
+            "line_sha256": "f8387e67ce6cdb10b7cb607da63afe04edac15546aa06c04ddaeba71218abe03",
+            "text": "| [assets qtys::scale_one_minus_frac (RE-004-node115-stream-e1-orderbook-assets-logic-byte-matches)](../research/work-items/RE-004-i3908-qtys-finite-clamp-scale/README.md) | `0x2bde660..0x2bde713` | first-party clean-room rebuild | 143/179 (79.89%) |"
+          },
+          {
+            "line": 106657,
+            "line_sha256": "a3602a5b6fec5fb555d93861f4d241f6b661251ef6b109dd866f164ead750bc0",
+            "text": "| [assets qtys::scale_one_minus_frac (RE-004-node115-stream-e1-orderbook-assets-logic-byte-matches)](../research/work-items/RE-004-i3908-qtys-finite-clamp-scale/README.md) | `0x54a70a0..0x54a7153` | first-party clean-room rebuild | 145/179 (81.01%) |"
+          },
+          {
+            "line": 106934,
+            "line_sha256": "6fea39375f12eb6011b61c7c63a9168c1c70fce695c7a464236e6780e929fe0f",
+            "text": "| [qtys: scale three i64 totals (+0x60 unsigned, +0x78, +0x80) of a 0x88-byte record passed by value (sign check at l1/src/qtys/mod.rs:847:1; names inferred)](../research/work-items/RE-004-i3908-qtys-finite-clamp-scale/README.md) | `0x46dc0b0..0x46dc2c7` | first-party clean-room rebuild | 471/535 (88.04%) |"
+          },
+          {
+            "line": 117717,
+            "line_sha256": "85f30479ffa126973fef489ba601099a129c0011e86bc5fb628b5cc0e42d222d",
+            "text": "| [risk Clearinghouse::scale_u64_by_rate (l1/src/clearinghouse/clearinghouse.rs) (RE-007-node115-risk-exchange-vaults-logic-byte-matches)](../research/work-items/RE-004-i3908-qtys-finite-clamp-scale/README.md) | `0x44811d0..0x44812b0` | first-party clean-room rebuild | 201/224 (89.73%) |"
+          },
+          {
+            "line": 117718,
+            "line_sha256": "f132b6fa97d6f2ff04cd9645b228863104673aa50316bb384fc9f03875c6f19b",
+            "text": "| [risk Clearinghouse::scale_i64_by_rate (l1/src/clearinghouse/clearinghouse.rs) (RE-007-node115-risk-exchange-vaults-logic-byte-matches)](../research/work-items/RE-004-i3908-qtys-finite-clamp-scale/README.md) | `0x44812b0..0x4481374` | first-party clean-room rebuild | 172/196 (87.76%) |"
+          }
+        ]
+      },
+      "RE-004-node115-book-ratio-size": {
+        "row_count": 1,
+        "rows": [
+          {
+            "line": 126591,
+            "line_sha256": "698b389c94ea2e18ce835b80689a9f5504cd6a85e82af926811b3b975c4dd5e6",
+            "text": "| [scaled(book: &Book<u64, Val 48 B>, asset, n, meta) -> u64: r = book.get(&asset) (hybrid VecDeque<(u64, Val)> binary_search_by out of line 0x455cc40 / BTreeMap search inlined) .and_then(ratio).unwrap_or(0.0) with ratio = None if (d as f64) < c, else a / b when a, b and the quotient are finite and |b| >= 1e-15; meta.asset(asset).unwrap() (l1/src/perp_meta.rs:163:38); x = ((1 + r.clamp(-1, 1)) * n as f64).round() (GOT 0x63efe40) .max(0); finite and capped at 2^64 else 0; (x as u64).max(1) (RE-004 reconstruction; names inferred)](../research/work-items/RE-004-node115-book-ratio-size/README.md) | `0x38b7060..0x38b7317` | first-party clean-room rebuild | 632/695 (90.94%) |"
+          }
+        ]
+      },
+      "RE-004-node115-five-digit-floor": {
+        "row_count": 1,
+        "rows": [
+          {
+            "line": 106927,
+            "line_sha256": "95b24d2cf3dece33365a9fc66afcc2c4ea010e43ca83f4b5d18c8c03b74dd413",
+            "text": "| [Floor unsigned quantity to five significant decimal digits (0x269d520)](../research/work-items/RE-004-node115-five-digit-floor/census.json) | `0x269d520..0x269d69d` | first-party clean-room rebuild | 381/381 (100.00%) |"
+          }
+        ]
+      },
+      "RE-004-node115-qty-aggregate-ratio": {
+        "row_count": 1,
+        "rows": [
+          {
+            "line": 125487,
+            "line_sha256": "6bec0472e43ded1b3d239dc7ec6db5a94bb07952162cc22c37011b639792b7fb",
+            "text": "| [fn(&[Item 0x288 B]) -> Option<R>: None when empty; sums the (key, a, b) triple at item +0x258 over all items with two alerting saturating u64 adds (quantity alert GOT 0x64e4ea8, Locations l1/src/qtys/mod.rs:831:1 and 833:1), None on the first key mismatch (rotated slice position loop); None when a > b or a == 0; else writes [b / a, a, b, key] (RE-004 reconstruction; names inferred)](../research/work-items/RE-004-node115-qty-aggregate-ratio/README.md) | `0x22f0280..0x22f046a` | first-party clean-room rebuild | 462/490 (94.29%) |"
+          }
+        ]
+      },
+      "RE-004-node115-u128-binary64": {
+        "row_count": 1,
+        "rows": [
+          {
+            "line": 15352,
+            "line_sha256": "aff9a678ce41de9a4ecb491313f7c83dac437647a3c204ac6842d78df8e04cf6",
+            "text": "| [compiler-builtins unsigned128 to binary64](../research/work-items/RE-004-node115-u128-binary64/records.json) | `0x63f00d0..0x63f0154` | published-artifact | 132/132 (100.00%) |"
+          }
+        ]
+      },
+      "RE-004-node115-wire-qty-decimal-string": {
+        "row_count": 1,
+        "rows": [
+          {
+            "line": 122728,
+            "line_sha256": "20a34824317a5e5e2a16a757ca072c48b1b1038582a003fd8fadac41687937d3",
+            "text": "| [wire_qty: i64 1e-8 quantity -> rust_decimal normalize -> String (RE-004 reconstruction; lead l1/src/wire_qty.rs:29:48)](../research/work-items/RE-004-node115-wire-qty-decimal-string/README.md) | `0x41c57f0..0x41c5b83` | first-party clean-room rebuild | 867/915 (94.75%) |"
+          }
+        ]
+      }
+    },
+    "unique_work_item_ids": 188,
+    "unique_work_item_ids_sorted": [
+      "RE-004-account-credits-115",
+      "RE-004-account-selector-115",
+      "RE-004-aggregate-update-115",
+      "RE-004-capped-spot-order-115",
+      "RE-004-deploy-drop-115",
+      "RE-004-deploy-pair-115",
+      "RE-004-event-route-115",
+      "RE-004-fees-bucket-pretty",
+      "RE-004-fees-day-pretty",
+      "RE-004-fees-destination",
+      "RE-004-fees-optional-state",
+      "RE-004-fees-pretty-rows",
+      "RE-004-fees-rate-array",
+      "RE-004-fees-referrer-bulk",
+      "RE-004-fees-referrer-map-result",
+      "RE-004-fees-referrer-results",
+      "RE-004-fees-referrer-row",
+      "RE-004-fees-rolling-pair",
+      "RE-004-fees-scale-jobs",
+      "RE-004-fees-scale-search",
+      "RE-004-fees-schedule-drop",
+      "RE-004-fees-schedule-scan",
+      "RE-004-fees-tier-bridge",
+      "RE-004-fees-time-writers",
+      "RE-004-fees-total-field",
+      "RE-004-fees-tracker-drop",
+      "RE-004-fees-tracker-field",
+      "RE-004-fees-trial-json",
+      "RE-004-fees-trial-rates",
+      "RE-004-fees-trial-reader",
+      "RE-004-fees-user-cleanup",
+      "RE-004-fees-user-collection",
+      "RE-004-fees-user-insertion",
+      "RE-004-fees-user-iter",
+      "RE-004-fees-user-json",
+      "RE-004-fees-user-outer",
+      "RE-004-fees-user-pair",
+      "RE-004-fees-user-record",
+      "RE-004-fees-user-result",
+      "RE-004-fees-user-row",
+      "RE-004-fees-user-sequence",
+      "RE-004-fees-user-state-rmp",
+      "RE-004-first-spot-115",
+      "RE-004-genesis-existing-115",
+      "RE-004-i3908-a-perp-amounts",
+      "RE-004-i3908-assets-json-struct-readers-wave2a",
+      "RE-004-i3908-assets-json-struct-readers-wave2b",
+      "RE-004-i3908-assets-json-struct-readers-wave2c",
+      "RE-004-i3908-assets-priv-qty-serde-errors",
+      "RE-004-i3908-assets-relocations",
+      "RE-004-i3908-assets-relocations-wave2",
+      "RE-004-i3908-assets-rmp-serializers-wave3",
+      "RE-004-i3908-assets-rmp-serializers-wave4",
+      "RE-004-i3908-assets-token-genesis-ser",
+      "RE-004-i3908-assets-token-info-serializers-wave1",
+      "RE-004-i3908-b-activation",
+      "RE-004-i3908-b-ticks",
+      "RE-004-i3908-b10-cap-count-scan-and-amount",
+      "RE-004-i3908-b11-spendable-freeze-and-collect",
+      "RE-004-i3908-b12-event-log-amount-and-collect",
+      "RE-004-i3908-b13-asset-display-names",
+      "RE-004-i3908-b14-token-users-and-pairs",
+      "RE-004-i3908-b15-token-credit-events",
+      "RE-004-i3908-b16-token-flag-maps",
+      "RE-004-i3908-b17-balance-row-and-token-extras",
+      "RE-004-i3908-b18-leg-market-and-totals",
+      "RE-004-i3908-b19-wire-asset-and-scaled-product",
+      "RE-004-i3908-b2-asset-lookups",
+      "RE-004-i3908-b3-balance-and-spend-values",
+      "RE-004-i3908-b4-order-and-position-values",
+      "RE-004-i3908-b5-prices-at-precision",
+      "RE-004-i3908-b6-user-totals",
+      "RE-004-i3908-b7-withdraw-and-burn",
+      "RE-004-i3908-b8-conversions-and-errors",
+      "RE-004-i3908-b9-price-band-and-average",
+      "RE-004-i3908-p02a-small-readers",
+      "RE-004-i3908-p02b-event-writers",
+      "RE-004-i3908-p02c-content-serializers",
+      "RE-004-i3908-p02e-outcome-side-spec",
+      "RE-004-i3908-p02f-proposer-observer",
+      "RE-004-i3908-p02g-order-core-pretty",
+      "RE-004-i3908-perp-and-spot-meta-wave2",
+      "RE-004-i3908-qtys-finite-clamp-scale",
+      "RE-004-i3908-spot-meta-and-px-diff",
+      "RE-004-i3908-spot-stream-drop",
+      "RE-004-i3908-token-info-push",
+      "RE-004-i3913-b-segments",
+      "RE-004-i3913-fees-rmp-serializers-wave1",
+      "RE-004-i3913-fees-rmp-serializers-wave2",
+      "RE-004-i3920-schema-box",
+      "RE-004-interest-limit-115",
+      "RE-004-keyed-retention-115",
+      "RE-004-node115-address-ntl-totals",
+      "RE-004-node115-approve-builder-fee",
+      "RE-004-node115-aqav2-vec-fields",
+      "RE-004-node115-asset-price-triple",
+      "RE-004-node115-bole-pair-values",
+      "RE-004-node115-book-amount-extend",
+      "RE-004-node115-book-ratio-size",
+      "RE-004-node115-daily-fee-sweep-twins",
+      "RE-004-node115-defaults-and-chain-next",
+      "RE-004-node115-fee-bucket-owned-rmp",
+      "RE-004-node115-fee-day-parent-owned-rmp",
+      "RE-004-node115-fee-day-rates-parent-rmp",
+      "RE-004-node115-fee-day-rates-rmp",
+      "RE-004-node115-fee-owned-vec-rmp",
+      "RE-004-node115-fee-owned-vec-rmp-2",
+      "RE-004-node115-fee-referrer-state",
+      "RE-004-node115-fee-skip-zero-pair-rmp",
+      "RE-004-node115-fee-skip-zero-quad-rmp",
+      "RE-004-node115-fee-state-visitors",
+      "RE-004-node115-five-digit-floor",
+      "RE-004-node115-heap-push",
+      "RE-004-node115-ignored-check-wrappers",
+      "RE-004-node115-level-key-debug-field",
+      "RE-004-node115-maker-fraction-tier-rmp",
+      "RE-004-node115-ntl-available-balance",
+      "RE-004-node115-open-order-cap",
+      "RE-004-node115-open-order-row",
+      "RE-004-node115-order-record-writers",
+      "RE-004-node115-pair-indices",
+      "RE-004-node115-pdi-collectors",
+      "RE-004-node115-pdi-rows",
+      "RE-004-node115-perp-amount-linked",
+      "RE-004-node115-perp-asset-rmp",
+      "RE-004-node115-perp-asset-writers",
+      "RE-004-node115-perp-notional-cap",
+      "RE-004-node115-perp-twap-trigger",
+      "RE-004-node115-priv-qty-visitors",
+      "RE-004-node115-qty-aggregate-ratio",
+      "RE-004-node115-referral-total",
+      "RE-004-node115-rolling-window-twins",
+      "RE-004-node115-schedule-request",
+      "RE-004-node115-set-fee-schedule",
+      "RE-004-node115-set-referrer",
+      "RE-004-node115-solvency-byte-match",
+      "RE-004-node115-spot-amount-linked",
+      "RE-004-node115-spot-balance-apply-delta",
+      "RE-004-node115-spot-iterator-compiled",
+      "RE-004-node115-spot-lot-remainder",
+      "RE-004-node115-spot-minimum",
+      "RE-004-node115-spot-order-batch",
+      "RE-004-node115-spot-pair-books",
+      "RE-004-node115-spot-quote-lookup",
+      "RE-004-node115-spot-slot-collection",
+      "RE-004-node115-spot-sweep",
+      "RE-004-node115-spot-trigger-removal",
+      "RE-004-node115-spot-twap-placement",
+      "RE-004-node115-spot-user-check",
+      "RE-004-node115-stake-delta",
+      "RE-004-node115-stake-discount-json-pretty",
+      "RE-004-node115-stake-discount-tier-rmp",
+      "RE-004-node115-start-fee-trial",
+      "RE-004-node115-tick-divisors",
+      "RE-004-node115-token-enumerate-collect",
+      "RE-004-node115-token-id-key-reader",
+      "RE-004-node115-token-index-collect",
+      "RE-004-node115-token-info-writers",
+      "RE-004-node115-token-pair-filter-collect",
+      "RE-004-node115-u128-binary64",
+      "RE-004-node115-user-quantity-insert",
+      "RE-004-node115-user-slice-volume",
+      "RE-004-node115-vip-fees-rmp",
+      "RE-004-node115-wave20-fp-l1-census",
+      "RE-004-node115-wei-ref-debug",
+      "RE-004-node115-wei-two-leg-settle",
+      "RE-004-node115-wire-qty-decimal-string",
+      "RE-004-outcome-token-guard-115",
+      "RE-004-pair-available-115",
+      "RE-004-pair-checks-115",
+      "RE-004-pair-totals-115",
+      "RE-004-paired-response-115",
+      "RE-004-per-user-events-115",
+      "RE-004-position-ratio-115",
+      "RE-004-quote-install-115",
+      "RE-004-register-asset-content-115",
+      "RE-004-route-amounts-115",
+      "RE-004-size-crossing-115",
+      "RE-004-spot-price-115",
+      "RE-004-spot-product-115",
+      "RE-004-spot-record-115",
+      "RE-004-spot-scale-115",
+      "RE-004-token-address-115",
+      "RE-004-token-amount-115",
+      "RE-004-token-annotation-115",
+      "RE-004-token-collect-115",
+      "RE-004-token-deduction-115",
+      "RE-004-token-flag-115"
+    ],
+    "zero_keyword_tokens": [
+      "boundary",
+      "divide",
+      "division",
+      "fixed",
+      "i128",
+      "minimal",
+      "rounding",
+      "truncated",
+      "width"
+    ]
+  },
+  "question_files_containing_target_sha256": [
+    {
+      "path": "research/questions/qcp-checkpoint-replay-root-fixture.json",
+      "sha256": "15fe38c41bb05fdbd32cbd06c1d7067a0625925114e596b683f3035d03619947"
+    },
+    {
+      "path": "research/questions/qcp-expected-root-provenance.json",
+      "sha256": "70af7285d9101352ce61a810c09f798f58109c7cc07d3a85c6048e4acd8862ee"
+    },
+    {
+      "path": "research/questions/qcp-first-replay-key.json",
+      "sha256": "0f6cdd2c987b5fbc395cc51b8b8a44c7fc6c87cb01c10017fb3512be5a072c80"
+    },
+    {
+      "path": "research/questions/qcp-root-cell-writer.json",
+      "sha256": "5677de64cc58abfab4e027b36ba6102b4201460c888bda71e34664b4b4e9e084"
+    },
+    {
+      "path": "research/questions/qcp-root-selector.json",
+      "sha256": "ca90a34e8c1dd5c4d9240521ea3652d816087dc190da1ceab3e9eaac74b2710f"
+    }
+  ],
+  "schema": "cairn-hyperliquid-re004-census-v1",
+  "source_files": {
+    "AGENTS.md": {
+      "lines": 112,
+      "sha256": "de84e14d93261f83aa299cca044f19565c93d63290d8e59a5e0841b4185a3a98",
+      "size": 6827
+    },
+    "CONTRIBUTING.md": {
+      "lines": 194,
+      "sha256": "a2f6e84feac9713b0dc251624ddc14b1b44e7ad733f182b15a00f864600057f3",
+      "size": 10894
+    },
+    "docs/COMPONENTS.md": {
+      "lines": 235,
+      "sha256": "5131338be353eb2746b17f490d8dee84dbfd690711d3ea72d9ead0ef6a29353d",
+      "size": 19496
+    },
+    "docs/PROGRESS.md": {
+      "lines": 144479,
+      "sha256": "f26a6c6a56d51d469483a008ff1ae0e991a57f2e27c5936f3cb1f938dbd207d4",
+      "size": 41147707
+    },
+    "docs/SCOPE.md": {
+      "lines": 112,
+      "sha256": "840fef2ae171e9a6bc2f7892b5659a9f663e89d0cf2ef37f3fe73bc6af98aea7",
+      "size": 7956
+    },
+    "docs/TASKS.md": {
+      "lines": 36,
+      "sha256": "be59f71108672f65aa347cde555ba3056b92216f4a733de81d9a8d231d003ec6",
+      "size": 4363
+    },
+    "research/STATUS.md": {
+      "lines": 29,
+      "sha256": "01bf54323d04da025493e7c4bddc5b84643cc6f4da03dc91076f139d65f17673",
+      "size": 1627
+    }
+  },
+  "target": {
+    "platform": "linux-x86-64",
+    "release": 115,
+    "sha256": "a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301",
+    "size": 105896032
+  },
+  "tasks_re004_rows": [
+    {
+      "line": 20,
+      "line_sha256": "4839ff5a26a38f36025197c8f67ea379e92595a2621515b3b584c7bbcb2d9402",
+      "text": "| RE-004 | P1 | Quantities/rounding | `l1/qtys/*`, `l1/asset/pdi.rs` reference leads | Validate one bounded arithmetic family, widths, rounding and overflow; independently authored Rust + target-grounded tests | RE-001, RE-002; RE-003 for execution |"
+    }
+  ],
+  "work_item": "RE-004-node115-signed-quantity-division-rounding-boundary"
+}

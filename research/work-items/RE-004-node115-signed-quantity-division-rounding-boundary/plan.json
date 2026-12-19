@@ -1,0 +1,189 @@
+{
+  "schema": "cairn-hyperliquid-re004-plan-v1",
+  "work_item": "RE-004-node115-signed-quantity-division-rounding-boundary",
+  "task": "RE-004",
+  "component": "assets",
+  "bounded_question": "After existing RE-004 quantity clamp/scale, decimal-string, aggregate-ratio and book-ratio coverage, what exact signed fixed-point division rounding contract (integer width, sign handling, tie/remainder policy, scale conversion and overflow/zero-divisor precedence) does node #115 apply to one bounded signed-quantity division/rounding helper, and what independent no-key model plus frozen offline cases distinguish it?",
+  "target": {
+    "platform": "linux-x86-64",
+    "release": 115,
+    "sha256": "a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301",
+    "size": 105896032
+  },
+  "source_snapshot": {
+    "repo_branch": "re004-node115-signed-quantity-division-rounding-boundary-packet",
+    "base_commit": "ca5e6db9e04b2a9dedc773cb4b87d941d022ccf4",
+    "scope": "upstream/main checkout with docs/catalogue and unhydrated Git LFS pointer only"
+  },
+  "no_production_keys": true,
+  "selected_gap": {
+    "basis": "docs/TASKS.md RE-004 requires validating one bounded arithmetic family, widths, rounding and overflow plus independently authored Rust and target-grounded tests; local docs/PROGRESS.md has 680 RE-004 rows across 188 unique work-item IDs. Work-item IDs containing 'boundary', 'divide', 'division', 'quotient', 'rounding', 'width', 'truncated', 'overflow', 'fixed' or 'i128' are 0; the sole gap-token ID/row is RE-004-node115-spot-lot-remainder (1 row, remainder), which covers unsigned spot-lot quotient/remainder saturation at 0x38bdbe0..0x38bddee rather than a signed fixed-point division rounding contract. Rows mentioning rounding/divide/division/width/i128/fixed/truncated/boundary are 0, while round=1, quotient=1, overflow=3 and signed=14 all sit in adjacent helpers or rows rather than a division/rounding contract packet. Broader coverage is dominated by asset relocation/wire/qty serde/scale/clamp records, so this packet selects the missing signed fixed-point division rounding/width/overflow/error-precedence slice.",
+    "existing_catalogue_coverage_to_reuse_not_repeat": [
+      {
+        "work_item": "RE-004-i3908-qtys-finite-clamp-scale",
+        "catalogue_rows": [
+          102677,
+          102700,
+          102704,
+          102981,
+          113318,
+          113319
+        ],
+        "cited_windows": [
+          "0x46a6aa0..0x46a6b4a",
+          "0x2bde660..0x2bde713",
+          "0x54a70a0..0x54a7153",
+          "0x46dc0b0..0x46dc2c7",
+          "0x44811d0..0x44812b0",
+          "0x44812b0..0x4481374"
+        ]
+      },
+      {
+        "work_item": "RE-004-node115-qty-aggregate-ratio",
+        "catalogue_rows": [
+          123321
+        ],
+        "cited_windows": []
+      },
+      {
+        "work_item": "RE-004-node115-wire-qty-decimal-string",
+        "catalogue_rows": [
+          120557
+        ],
+        "cited_windows": [
+          "0x41c57f0..0x41c5b83"
+        ]
+      },
+      {
+        "work_item": "RE-004-node115-u128-binary64",
+        "catalogue_rows": [
+          14652
+        ],
+        "cited_windows": [
+          "0x63f00d0..0x63f0154"
+        ]
+      },
+      {
+        "work_item": "RE-004-node115-book-ratio-size",
+        "catalogue_rows": [
+          124443
+        ],
+        "cited_windows": []
+      },
+      {
+        "work_item": "RE-004-node115-five-digit-floor",
+        "catalogue_rows": [
+          102974
+        ],
+        "cited_windows": [
+          "0x269d520..0x269d69d"
+        ]
+      }
+    ],
+    "address_boundary_note": "Catalogue-cited windows above are existing records from docs/PROGRESS.md; they were not re-read from target bytes in this packet and do not establish a new division/rounding ABI. No RE-003, RE-005, RE-006 or RE-008 deliverable or fixture is reused or duplicated.",
+    "current_upstream_adjacent_packets_distinct": [
+      {
+        "work_item": "RE-004-quantity-signed-split-115",
+        "window": "0x3f10c10..0x3f10ecf",
+        "why_distinct": "Consumed signed-quantity sign split and conditional positive accumulation; no fixed-point division rounding, tie, quotient/remainder or scale-conversion contract is claimed."
+      },
+      {
+        "work_item": "RE-004-signed-bound-kernel-115",
+        "window": "0x4483920..0x4483baa",
+        "why_distinct": "Interior signed bound arithmetic uses a native 32/64 divide shortcut as one step in a clamp/bound calculation, not a dedicated signed fixed-point division rounding/tie/remainder helper contract."
+      },
+      {
+        "work_item": "RE-004-node115-spot-lot-remainder",
+        "window": "0x38bdbe0..0x38bddee",
+        "why_distinct": "Unsigned spot-lot quotient/remainder saturation; distinct from signed fixed-point division rounding, overflow and zero-divisor precedence."
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "phase0",
+      "name": "scope pin and non-duplication census",
+      "status": "complete",
+      "requires_target_bytes": false,
+      "outputs": [
+        "census.json",
+        "cases.json",
+        "verify_packet.py",
+        "README.md"
+      ],
+      "evidence": "Target digest/size consistent across pinned scope and task files; assets component lists 23 implementation paths and 8 observed diagnostic paths; current RE-004 coverage classified (680 rows / 188 unique IDs) including the distinct adjacent quantity-signed-split, signed-bound-kernel and spot-lot-remainder packets; signed fixed-point division/rounding/width/overflow/error-precedence gap identified."
+    },
+    {
+      "id": "phase0-target-availability",
+      "name": "authenticated target artifact availability",
+      "status": "blocked",
+      "requires_target_bytes": true,
+      "blocker": "Current upstream/main carries only a 134-byte Git LFS pointer for artifacts/node/115/hl-node (observed sha256 ee8e8dce60b77e09c651ad07f5498816d2c2c8cfe9bd88e920f62594c2489f0e; declared oid sha256 a6e2897cd051213d004802deca416e8eca62b7a8278fa39f249e98c3867b5301, size 105896032) plus provenance/artifacts.json; target bytes are not hydrated and no target byte inspection or execution was attempted. No substitute artifact is used."
+    },
+    {
+      "id": "phase1",
+      "name": "static signed-quantity division rounding, width and overflow boundary pin",
+      "status": "not-run",
+      "requires_target_bytes": true,
+      "requires": [
+        "authenticated artifacts/node/115/hl-node matching the pinned SHA-256 and size",
+        "provenance/artifacts.json identity authority",
+        "static analysis provider and exact tool/options record"
+      ],
+      "planned_outputs": [
+        "rounding/width/overflow record for one bounded signed fixed-point division helper",
+        "operand/result widths, sign canonicalization, quotient and remainder formulas",
+        "tie, negative remainder, scale-width product and overflow branch order",
+        "divide-by-zero and overflow error variant/order tied to cited existing windows",
+        "separation of observations, inferred names, and unknowns",
+        "negative evidence for any candidate rejected as duplicate/already covered"
+      ]
+    },
+    {
+      "id": "phase2",
+      "name": "minimal independent no-key algebraic model and frozen offline boundary cases",
+      "status": "not-run",
+      "requires_target_bytes": true,
+      "requires": [
+        "completion of phase1",
+        "independently authored minimal no-key arithmetic model with explicit non-goals",
+        "expected results established independently of the executable under test, recorded only after phase1",
+        "separate explicit approval for any captured-binary execution and isolation"
+      ],
+      "case_matrix_file": "cases.json",
+      "case_count": 15
+    },
+    {
+      "id": "phase3",
+      "name": "offline packet verification and corruption controls",
+      "status": "complete",
+      "requires_target_bytes": false,
+      "outputs": [
+        "MANIFEST.sha256",
+        "checks.txt",
+        "records.json"
+      ],
+      "evidence": "SHA-256 manifest verification, JSON boundary checks, no-NUL/ELF scan, census reproduction from pinned docs, and mutation-control tests performed locally."
+    }
+  ],
+  "target_execution": "not-run",
+  "target_bytes_read": false,
+  "network": "not-run",
+  "authorization": {
+    "captured_target_execution": "not-run; requires new explicit approval for exact question, target hash, arguments, fixtures, isolation and limits",
+    "live_network": "not-run; no sockets or remote fetches used",
+    "signing_chain_money": "not-run; no production keys imported, no signing, no chain action, no money movement",
+    "issue_pr_comments_reviews_merge_deploy": "none; no GitHub issue/PR comment/review, no self-approval, no merge or deployment",
+    "publishing": "one branch push and one evidence-backed PR only for shipment; no GitHub issues/comments/reviews, no self-approval, no merge or deployment"
+  },
+  "method_inputs": {
+    "re003_protocol": "Reuse the existing RE-003 fixture-identity and approval-gate protocol by reference; do not duplicate or alter its harness/fixtures.",
+    "prior_re005_packet": "Reuse only the digest-pinned packet/manifest/verifier pattern by reference; RE-005 bincode container scope is distinct and not duplicated.",
+    "no_duplicate_overlap": "Selected RE-004 signed-quantity division/rounding boundary is distinct from RE-003 fixtures/harness, RE-005 bincode container, RE-006 book transitions, RE-008 consensus wire/state, and current adjacent RE-004 quantity-signed-split, signed-bound-kernel and spot-lot-remainder packets; existing RE-004 window records are cited by reference only."
+  },
+  "provider_model_client": {
+    "provider": "divebar",
+    "model": "deepseek-flash",
+    "client": "pi coding agent"
+  }
+}
